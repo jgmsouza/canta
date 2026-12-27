@@ -2,7 +2,7 @@
 window.CONFIG = {
   // Chave gratuita do Google para buscar músicas dentro do app (veja o README).
   // Vazia: o app continua funcionando, mas a pessoa cola o link do vídeo.
-  chaveYoutube: "",
+  chaveYoutube: "AIzaSyDRPeqWSHRVzcFlDc2Hc2BlRyMmLfOVrxs",
 
   // Segundos de "prepara" antes de cada música.
   segundosChamada: 8,
