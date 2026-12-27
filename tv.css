@@ -116,3 +116,4 @@ footer button{border:.15vw solid var(--risco);border-radius:6px;padding:.8vw 1.4
  .abrir label,.autor{font-size:14px}.abrir input{font-size:16px;padding:14px;margin-bottom:16px}.varal i{width:12px;height:18px;border-top-width:5px}.varal i:nth-child(2n){display:none}.autor{padding:6px 10px}
 }
 @media (prefers-reduced-motion:reduce){.mascote,.varal i,#chamada:before,#nota:before,.suspense #notaNum{animation:none!important}}
+#espera .cheia{position:absolute;left:2vw;bottom:1vw;background:var(--noite);color:#fff;font-size:1.3vw;font-weight:700;padding:.6vw 1vw;border-radius:4px}

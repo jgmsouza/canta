@@ -197,8 +197,21 @@
     if ($("ceu").children.length > 25) $("ceu").removeChild($("ceu").firstChild);
   }
 
-  $("bNova").addEventListener("click", function () { comeca(false); });
-  $("bContinua").addEventListener("click", function () { comeca(true); });
+  // O navegador só aceita tela cheia depois de um clique; por isso entra junto com a festa.
+  function telaCheia() {
+    var d = document.documentElement, f = d.requestFullscreen || d.webkitRequestFullscreen;
+    if (!f || document.fullscreenElement || document.webkitFullscreenElement) return;
+    try { var r = f.call(d); if (r && r.catch) r.catch(function () {}); } catch (e) {}
+  }
+  function botoesCheia() {
+    var d = document.documentElement, some = !!(document.fullscreenElement || document.webkitFullscreenElement) || !(d.requestFullscreen || d.webkitRequestFullscreen);
+    [].forEach.call(document.querySelectorAll(".cheia"), function (b) { b.hidden = some; });
+  }
+  ["fullscreenchange", "webkitfullscreenchange"].forEach(function (e) { document.addEventListener(e, botoesCheia); });
+  [].forEach.call(document.querySelectorAll(".cheia"), function (b) { b.addEventListener("click", telaCheia); });
+  botoesCheia();
+  $("bNova").addEventListener("click", function () { telaCheia(); comeca(false); });
+  $("bContinua").addEventListener("click", function () { telaCheia(); comeca(true); });
   $("bPausa").addEventListener("click", pausa);
   $("bPula").addEventListener("click", pula);
   FESTA.varal($("varal1"), 18); FESTA.varal($("varal2"), 18);
