@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1b2fa8">
+<title>Canta Galera · Celular</title>
+<link rel="icon" href="icone.svg">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="celular.css">
+</head>
+<body>
+<main id="entrada">
+  <h1>Canta<br>Galera</h1>
+  <form id="fNome">
+    <label for="nome">Como te chamam na festa?</label>
+    <input id="nome" maxlength="20" autocomplete="nickname" required>
+    <button class="botao">Entrar na festa</button>
+  </form>
+  <p id="semSala" hidden>Para entrar, leia o QR code que aparece na TV.</p>
+</main>
+
+<div id="app" hidden>
+  <header><b id="meuNome"></b><span id="ligacao" role="status">Procurando a TV…</span></header>
+
+  <section id="vez" hidden>
+    <h1>É a sua vez!</h1>
+    <p id="vezTitulo"></p>
+    <p id="vezMsg"></p>
+    <button id="bMic" class="botao" type="button">Ligar microfone para a nota</button>
+    <div id="micLigado" hidden>
+      <div class="placa"><b id="minhaNota">0</b><span>nota até agora</span></div>
+      <div class="barra"><i id="nivel"></i></div>
+      <p>Cante perto do celular e longe da caixa de som. Deixe esta tela aberta.</p>
+    </div>
+  </section>
+  <p id="agora" hidden><span id="agoraTxt"></span></p>
+  <div id="reage" hidden></div>
+  <div id="comandos" hidden><button id="bPausa" type="button">Pausar</button><button id="bPula" type="button">Pular música</button></div>
+
+  <section id="p-cantar">
+    <h2>Escolha sua música</h2>
+    <form id="fBusca" class="campo"><input id="q" type="search" enterkeyhint="search" placeholder="Música ou cantor" aria-label="Música ou cantor"><button>Buscar</button></form>
+    <div id="ideias"></div>
+    <div id="resultados" aria-live="polite"></div>
+    <form id="fLink"><label for="link">Já tem o link do YouTube?</label>
+      <div class="campo"><input id="link" inputmode="url" autocomplete="off" placeholder="Cole aqui"><button>Pôr na fila</button></div></form>
+  </section>
+  <section id="p-fila" hidden><h2>Fila</h2><ol id="lista" class="itens"></ol><p id="filaVazia" class="dica">Ninguém na fila. A próxima pode ser sua.</p></section>
+  <section id="p-placar" hidden><h2>Melhores da noite</h2><ol id="ranking" class="itens"></ol><p id="placarVazio" class="dica">As notas aparecem aqui depois da primeira música.</p></section>
+
+  <nav><button id="a-cantar" aria-current="page">Cantar</button><button id="a-fila">Fila<span id="qtd"></span></button><button id="a-placar">Placar</button></nav>
+</div>
+<p id="aviso" role="status" hidden></p>
+<script src="config.js"></script>
+<script src="lib/mqtt.js"></script>
+<script src="js/comum.js"></script>
+<script src="js/nota.js"></script>
+<script src="js/celular.js"></script>
+</body>
+</html>

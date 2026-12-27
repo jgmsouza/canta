@@ -1,0 +1,17 @@
+@font-face{font-family:Bungee;src:url(fontes/bungee-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Barlow;font-weight:500;src:url(fontes/barlow-latin-500-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Barlow;font-weight:700;src:url(fontes/barlow-latin-700-normal.woff2) format("woff2");font-display:swap}
+:root{--azul:#1b2fa8;--noite:#0b1550;--gema:#ffc71f;--tomate:#d9331f;--louca:#f3f5ff;--risco:#c5cdf3}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{font:500 16px/1.4 Barlow,sans-serif;color:var(--noite);background:var(--louca)}
+h1,h2,nav button,.botao{font-family:Bungee,sans-serif;font-weight:400;line-height:1.05}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+ol{list-style:none}
+b,strong{font-weight:700}
+.botao{display:inline-block;background:var(--gema);color:var(--noite);border-radius:6px;text-decoration:none;text-align:center}
+.botao:active{transform:translateY(2px)}
+:focus-visible{outline:4px solid var(--tomate);outline-offset:3px}
+.barra{height:12px;background:var(--noite);overflow:hidden;border-radius:3px}
+.barra i{display:block;height:100%;background:var(--gema);transform:scaleX(0);transform-origin:left;transition:transform .1s linear}
