@@ -41,24 +41,34 @@
     if (vid && /[\/.]/.test(q)) return porLink(q);
     var r = $("resultados"); r.textContent = "";
     if (!CONFIG.chaveYoutube) return semChave(q);
+    $("fLink").hidden = true;
+    var pronto = CG.pega("b_" + q.toLowerCase());
+    if (pronto) return mostra(pronto);
     r.appendChild(el("p", { "class": "dica", texto: "Buscando…" }));
     var u = "https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&videoEmbeddable=true&maxResults=12&regionCode=BR&q=" +
       encodeURIComponent(q + " karaokê") + "&key=" + encodeURIComponent(CONFIG.chaveYoutube);
     fetch(u).then(function (x) { if (!x.ok) throw x.status; return x.json(); }).then(function (d) {
       if (q !== ultimaBusca) return;
-      r.textContent = "";
-      (d.items || []).forEach(function (i) {
-        var t = new DOMParser().parseFromString(i.snippet.title, "text/html").documentElement.textContent;
-        r.appendChild(el("button", { "class": "achado", type: "button", clique: function () { poeNaFila(i.id.videoId, t); } }, [
-          el("img", { src: "https://i.ytimg.com/vi/" + i.id.videoId + "/mqdefault.jpg", alt: "", width: "112", height: "63", loading: "lazy" }),
-          el("span", {}, [el("b", { texto: t }), el("small", { texto: i.snippet.channelTitle })])
-        ]));
+      var achados = (d.items || []).map(function (i) {
+        return { vid: i.id.videoId, t: new DOMParser().parseFromString(i.snippet.title, "text/html").documentElement.textContent, canal: i.snippet.channelTitle };
       });
-      if (!r.children.length) r.appendChild(el("p", { "class": "dica", texto: "Nada encontrado. Tente o nome do cantor." }));
+      if (achados.length) CG.guarda("b_" + q.toLowerCase(), achados); // repetir a busca não gasta o limite do dia
+      mostra(achados);
     }).catch(function () { r.textContent = ""; semChave(q, "A busca não respondeu ou passou do limite de hoje."); });
+  }
+  function mostra(achados) {
+    var r = $("resultados"); r.textContent = "";
+    achados.forEach(function (x) {
+      r.appendChild(el("button", { "class": "achado", type: "button", clique: function () { poeNaFila(x.vid, x.t); } }, [
+        el("img", { src: "https://i.ytimg.com/vi/" + x.vid + "/mqdefault.jpg", alt: "", width: "112", height: "63", loading: "lazy" }),
+        el("span", {}, [el("b", { texto: x.t }), el("small", { texto: x.canal })])
+      ]));
+    });
+    if (!achados.length) r.appendChild(el("p", { "class": "dica", texto: "Nada encontrado. Tente o nome do cantor." }));
   }
   function semChave(q, motivo) {
     var r = $("resultados");
+    $("fLink").hidden = false;
     if (motivo) r.appendChild(el("p", { "class": "dica", texto: motivo }));
     r.appendChild(el("a", { "class": "botao", target: "_blank", rel: "noopener", href: "https://www.youtube.com/results?search_query=" + encodeURIComponent(q + " karaokê"), texto: "Ver “" + q + "” no YouTube" }));
     r.appendChild(el("p", { "class": "dica", texto: "No vídeo, toque em Compartilhar e Copiar link. Volte aqui e cole no campo abaixo." }));
@@ -157,4 +167,5 @@
   window.addEventListener("hashchange", function () { location.reload(); });
   if (!/^[a-z0-9]{10}$/.test(sala) || !CONFIG.servidores[servidor]) { $("fNome").hidden = true; $("semSala").hidden = false; }
   $("nome").value = nome;
+  $("fLink").hidden = !!CONFIG.chaveYoutube;
 })();
