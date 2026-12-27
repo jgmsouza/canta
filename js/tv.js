@@ -69,8 +69,9 @@
     player.loadVideoById(S.atual.vid);
     clearTimeout(vigia);
     vigia = setTimeout(function () {
-      if (S.fase === "tocando" && !S.pausado) aviso("O vídeo não começou. Aperte Tocar na TV ou Pular.");
-    }, 15000);
+      if (S.fase !== "tocando" || S.pausado || player.getPlayerState() === 1) return;
+      S.pausado = true; publica(); aviso("O vídeo não começou sozinho. Aperte Tocar aqui na TV."); $("bPausa").focus();
+    }, 8000);
   }
   function falhou(txt) {
     if (S.fase !== "tocando") return;
