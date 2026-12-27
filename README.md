@@ -28,7 +28,7 @@ A cota gratuita tem limite diário de buscas. Quando acaba, o app volta para o m
 ## Como usar
 
 - Na TV, clique em **Começar uma festa**. O QR code aparece.
-- A primeira pessoa que entra pode pausar, pular e tirar músicas de todos. As outras só mexem nas próprias.
+- A primeira pessoa que lê o QR code escolhe o nome da festa e pode pausar, pular e tirar músicas de todos. As outras só mexem nas próprias.
 - Na sua vez, toque em **Ligar microfone para a nota** e cante perto do celular.
 
 ## Mais de uma festa
@@ -37,8 +37,7 @@ Cada **Começar uma festa** abre uma sala separada, com QR code próprio. Vária
 
 ## Trocar o mascote
 
-1. Envie para a pasta `mascote` quatro imagens PNG com fundo transparente: `parado.png`, `cantando.png`, `festa.png` e `triste.png`.
-2. Em `config.js`, mude `mascotePNG` para `true`.
+Troque na pasta `mascote` os arquivos `parado.png`, `cantando.png`, `festa.png` e `triste.png` por outros com o mesmo nome e fundo transparente.
 
 ## Bom saber
 

@@ -91,7 +91,7 @@ footer button{border:.15vw solid var(--risco);border-radius:6px;padding:.8vw 1.4
 .varal i:nth-child(4n+2){background:#ff5a3c;animation-delay:-.4s}.varal i:nth-child(4n+3){background:#35d08a;animation-delay:-.8s}.varal i:nth-child(4n){background:#ff7ab8;animation-delay:-1.2s}
 @keyframes pisca{from{opacity:1}to{opacity:.35}}
 @keyframes danca{from{transform:rotate(-4deg)}to{transform:rotate(4deg) translateY(-1vw)}}
-#festaNome{font:400 2.2vw/1.1 Bungee,sans-serif;margin-bottom:.6vw}
+#festaNome{font:400 2.6vw/1.1 Bungee,sans-serif;margin-bottom:.6vw}
 #espera{padding-top:4.5vw}
 #espera .painel h1{font-size:4vw}
 #espera .convite,#espera .convite .qr{width:28vw}#espera .convite .qr{height:28vw}#espera .convite{margin-right:3.5vw}

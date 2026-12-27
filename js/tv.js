@@ -13,7 +13,6 @@
   function comeca(continuar) {
     var v = CG.pega("festa");
     nova(); FESTA.acorda();
-    S.festa = limpa($("nomeFesta").value, 32);
     if (continuar && v) { S.sala = v.sala; S.festa = v.festa || ""; S.fila = v.fila || []; S.placar = v.placar || []; dono = v.dono || null; }
     $("inicio").hidden = true; $("palco").hidden = false;
     if (!window.YT || !YT.Player) {
@@ -119,6 +118,7 @@
     if (m.id) { if (vistos.indexOf(m.id) >= 0) return; vistos.push(m.id); if (vistos.length > 300) vistos.shift(); }
     var manda = uid === dono, canta = S.atual && S.atual.uid === uid;
     if (m.t === "oi") { if (!dono && nome) { dono = uid; salva(); } publica(); }
+    else if (m.t === "festa" && manda) { S.festa = limpa(m.festa, 32); muda(); }
     else if (m.t === "add") {
       var meus = S.fila.filter(function (x) { return x.uid === uid; }).length;
       if (!/^[\w-]{11}$/.test(m.vid) || !nome || S.fila.length >= 80 || meus >= CONFIG.maxPorPessoa) return;

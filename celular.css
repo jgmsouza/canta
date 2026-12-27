@@ -60,3 +60,8 @@ header b span:before{display:none!important}header small{color:var(--risco)}
 #mVez{position:absolute;right:4px;top:6px;width:88px;animation:danca .5s ease-in-out infinite alternate;transform-origin:50% 100%}
 #vez h1,#vezTitulo,#vezMsg{padding-right:92px}
 @media (prefers-reduced-motion:reduce){.mascote{animation:none!important}}
+#fFesta{background:var(--gema);padding:20px 16px}
+#fFesta .dupla{display:flex;margin-top:12px}
+#fFesta .botao{flex:1;background:var(--azul);color:#fff}
+#bSemNome{flex:none;padding:0 16px;font-weight:700}
+#bNomeFesta{display:block;margin:0 auto;padding:0 16px;color:var(--azul);font-weight:700;text-decoration:underline}

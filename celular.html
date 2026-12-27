@@ -12,7 +12,7 @@
 <body>
 <main id="entrada">
   <h1>Canta<br>Galera</h1>
-  <img class="mascote" src="mascote/parado.svg" id="mEntrada" alt="">
+  <img class="mascote" id="mEntrada" alt="">
   <form id="fNome">
     <label for="nome">Como te chamam na festa?</label>
     <input id="nome" maxlength="20" autocomplete="nickname" required>
@@ -25,6 +25,11 @@
 <div id="app" hidden>
   <header><b><span id="meuNome"></span><small id="festaNome"></small></b><span id="ligacao" role="status">Procurando a TV…</span></header>
 
+  <form id="fFesta" hidden>
+    <label for="qFesta">Você chegou primeiro! Qual é o nome da festa?</label>
+    <input id="qFesta" maxlength="32" placeholder="Aniversário do Gui" autocomplete="off" enterkeyhint="done">
+    <div class="dupla"><button class="botao">Mostrar na TV</button><button id="bSemNome" type="button">Agora não</button></div>
+  </form>
   <section id="vez" hidden>
     <img class="mascote" id="mVez" alt="">
     <h1>É a sua vez!</h1>
@@ -52,6 +57,7 @@
   <section id="p-fila" hidden><h2>Fila</h2><ol id="lista" class="itens"></ol><p id="filaVazia" class="dica">Ninguém na fila. A próxima pode ser sua.</p></section>
   <section id="p-placar" hidden><h2>Melhores da noite</h2><ol id="ranking" class="itens"></ol><p id="placarVazio" class="dica">As notas aparecem aqui depois da primeira música.</p></section>
 
+  <button id="bNomeFesta" type="button" hidden>Mudar o nome da festa</button>
   <p class="autor">Criado por Guilherme Medeiros</p>
   <nav><button id="a-cantar" aria-current="page">Cantar</button><button id="a-fila">Fila<span id="qtd"></span></button><button id="a-placar">Placar</button></nav>
 </div>

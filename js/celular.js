@@ -5,7 +5,7 @@
   var IDEIAS = ["Evidências", "Boate Azul", "Garçom", "Pense em Mim", "Tempo Perdido", "Anna Júlia", "Deixa a Vida Me Levar", "Fio de Cabelo", "Whisky a Go-Go", "Sozinho"];
   var partes = location.hash.slice(1).split("."), sala = partes[0], servidor = parseInt(partes[1], 10) || 0;
   var uid = CG.pega("uid") || CG.sorteia(12), nome = CG.pega("nome") || "";
-  var E = null, rede = null, visto = 0, mic = null, aba = "cantar", ultimaBusca = "";
+  var E = null, rede = null, visto = 0, mic = null, aba = "cantar", ultimaBusca = "", batizou = CG.pega("batizou") === sala, editaFesta = false;
   CG.guarda("uid", uid);
 
   function manda(t, extra, leve) {
@@ -127,6 +127,9 @@
     $("ligacao").textContent = on ? "Ligado na TV" : "Procurando a TV…";
     if (!E) return;
     $("festaNome").textContent = CG.limpa(E.festa, 32);
+    // Quem leu o QR code primeiro escolhe o nome da festa.
+    var pergunta = E.dono === uid && (editaFesta || (!batizou && !E.festa));
+    $("fFesta").hidden = !pergunta; $("bNomeFesta").hidden = E.dono !== uid || pergunta;
     var a = E.atual, minha = a && a.uid === uid && E.fase !== "nota", chefe = E.dono === uid;
     if (mic && (!a || a.id !== mic.item || E.fase === "nota")) desligaMic();
     $("vez").hidden = !minha;
@@ -159,6 +162,15 @@
   ["cantar", "fila", "placar"].forEach(function (x) { $("a-" + x).addEventListener("click", function () { troca(x); }); });
   $("fBusca").addEventListener("submit", function (ev) { ev.preventDefault(); $("q").blur(); busca($("q").value); });
   $("fLink").addEventListener("submit", function (ev) { ev.preventDefault(); porLink($("link").value); });
+  function fechaFesta() { batizou = true; editaFesta = false; CG.guarda("batizou", sala); $("qFesta").blur(); desenha(); }
+  $("fFesta").addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var f = CG.limpa($("qFesta").value, 32);
+    if (!f) return aviso("Escreva o nome ou toque em Agora não.");
+    manda("festa", { festa: f }); fechaFesta(); aviso("O nome já está na TV!");
+  });
+  $("bSemNome").addEventListener("click", fechaFesta);
+  $("bNomeFesta").addEventListener("click", function () { editaFesta = true; $("qFesta").value = E.festa || ""; desenha(); window.scrollTo(0, 0); $("qFesta").focus(); });
   $("bMic").addEventListener("click", ligaMic);
   $("bPula").addEventListener("click", function () { manda("pula"); });
   $("bPausa").addEventListener("click", function () { manda("pausa"); });
