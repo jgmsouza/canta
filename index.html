@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="author" content="Guilherme Medeiros">
 <title>Canta Galera</title>
 <link rel="icon" href="icone.svg">
 <link rel="stylesheet" href="base.css">
@@ -11,31 +12,41 @@
 </head>
 <body data-fase="espera">
 <main id="inicio">
+  <div class="varal" id="varal1" aria-hidden="true"></div>
   <h1>Canta<br>Galera</h1>
+  <img class="mascote" id="mInicio" alt="">
   <div class="abrir">
     <p>Karaokê em casa: a música toca aqui e a turma escolhe pelo celular.</p>
+    <label for="nomeFesta">Nome da festa (se quiser)</label>
+    <input id="nomeFesta" maxlength="32" placeholder="Aniversário da Ana" autocomplete="off">
     <button id="bContinua" class="botao" type="button" hidden>Continuar a festa</button>
     <button id="bNova" class="botao" type="button">Começar uma festa</button>
     <p id="soSite" hidden>Aberto direto do arquivo, o YouTube e o QR code não funcionam. Publique no GitHub Pages.</p>
     <p class="nota-rodape">Abra esta página na TV ou no notebook ligado nela.</p>
   </div>
+  <p class="autor">Criado por Guilherme Medeiros</p>
 </main>
 
 <div id="palco" hidden>
   <section id="espera">
+    <div class="varal" id="varal2" aria-hidden="true"></div>
     <div class="convite">
       <div class="qr" id="qrGrande"><p>Ligando…</p></div>
       <p>Aponte a câmera do celular</p>
     </div>
     <div class="painel">
+      <p id="festaNome" hidden></p>
       <h1>Quem canta agora?</h1>
       <h2>Na fila</h2>
       <ol id="filaEspera" class="linhas"></ol>
       <div id="blocoPlacar" hidden><h2>Melhores da noite</h2><ol id="placar" class="linhas"></ol></div>
     </div>
+    <img class="mascote" id="mEspera" alt="">
+    <p class="autor">Criado por Guilherme Medeiros</p>
   </section>
 
   <section id="chamada">
+    <img class="mascote" id="mChama" alt="">
     <p>Pega o microfone,</p>
     <h1 id="chamaNome"></h1>
     <p id="chamaTitulo"></p>
@@ -59,6 +70,7 @@
   </section>
 
   <section id="nota">
+    <img class="mascote" id="mNota" alt="">
     <p id="notaNome"></p>
     <div id="notaNum">0</div>
     <h1 id="notaFrase"></h1>
@@ -71,6 +83,7 @@
 <script src="lib/mqtt.js"></script>
 <script src="lib/qrcode.js"></script>
 <script src="js/comum.js"></script>
+<script src="js/festa.js"></script>
 <script src="js/tv.js"></script>
 </body>
 </html>

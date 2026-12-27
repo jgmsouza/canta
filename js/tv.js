@@ -5,15 +5,16 @@
   var S = null, rede = null, player = null, ytPronto = false, relogio = null, vistos = [], dono = null;
   var voz = null, ultimoEmoji = {}, ligado = false, vigia = null;
 
-  function salva() { CG.guarda("festa", { sala: S.sala, fila: S.fila, placar: S.placar, dono: dono, quando: Date.now() }); }
+  function salva() { CG.guarda("festa", { sala: S.sala, festa: S.festa, fila: S.fila, placar: S.placar, dono: dono, quando: Date.now() }); }
   function nova() {
-    S = { sala: CG.sorteia(10), fila: [], placar: [], fase: "espera", atual: null, pausado: false, aviso: "" };
+    S = { sala: CG.sorteia(10), fila: [], placar: [], fase: "espera", atual: null, pausado: false, aviso: "", festa: "" };
     dono = null;
   }
   function comeca(continuar) {
     var v = CG.pega("festa");
-    nova();
-    if (continuar && v) { S.sala = v.sala; S.fila = v.fila || []; S.placar = v.placar || []; dono = v.dono || null; }
+    nova(); FESTA.acorda();
+    S.festa = limpa($("nomeFesta").value, 32);
+    if (continuar && v) { S.sala = v.sala; S.festa = v.festa || ""; S.fila = v.fila || []; S.placar = v.placar || []; dono = v.dono || null; }
     $("inicio").hidden = true; $("palco").hidden = false;
     if (!window.YT || !YT.Player) {
       var s = document.createElement("script"); s.src = "https://www.youtube.com/iframe_api";
@@ -60,6 +61,7 @@
     clearInterval(relogio);
     relogio = setInterval(function () {
       n--; $("contagem").textContent = Math.max(n, 0);
+      if (n <= 3) FESTA.som.bipe(n <= 0);
       if (n <= 0) { clearInterval(relogio); toca(); }
     }, 1000);
     muda();
@@ -86,12 +88,16 @@
     S.placar.sort(function (x, y) { return y.nota - x.nota; });
     S.placar = S.placar.slice(0, 40);
     muda();
+    var pose = n >= 70 ? "festa" : n >= 50 ? "parado" : "triste";
+    $("nota").className = "suspense"; $("notaNum").textContent = "0"; FESTA.mascote($("mNota"), "cantando"); FESTA.som.rufo(2.4);
     var t0 = Date.now(), sobe = setInterval(function () {
-      var p = Math.min(1, (Date.now() - t0) / 1800);
+      var p = Math.min(1, (Date.now() - t0) / 2400);
       $("notaNum").textContent = Math.round(n * (1 - Math.pow(1 - p, 3)));
-      if (p === 1) clearInterval(sobe);
+      if (p < 1) return;
+      clearInterval(sobe); $("nota").className = ""; FESTA.mascote($("mNota"), pose);
+      if (n >= 70) { FESTA.som.vitoria(); FESTA.confete(6500); } else if (n >= 50) FESTA.som.valeu(); else FESTA.som.ops();
     }, 40);
-    relogio = setTimeout(function () { S.fase = "espera"; S.atual = null; S.resultado = null; muda(); proxima(); }, 9000);
+    relogio = setTimeout(function () { S.fase = "espera"; S.atual = null; S.resultado = null; muda(); proxima(); }, 10500);
   }
   function pula() {
     if (S.fase === "chamada") { clearInterval(relogio); }
@@ -132,7 +138,7 @@
   }
   function publica() {
     if (!rede || !ligado) return;
-    rede.enviar("estado", { fila: S.fila, atual: S.atual, fase: S.fase, pausado: S.pausado, placar: S.placar.slice(0, 20), resultado: S.resultado || null, dono: dono, max: CONFIG.maxPorPessoa });
+    rede.enviar("estado", { festa: S.festa, fila: S.fila, atual: S.atual, fase: S.fase, pausado: S.pausado, placar: S.placar.slice(0, 20), resultado: S.resultado || null, dono: dono, max: CONFIG.maxPorPessoa });
   }
 
   /* ---- Tela ---- */
@@ -155,6 +161,7 @@
   function desenha() {
     document.body.setAttribute("data-fase", S.fase);
     document.body.setAttribute("data-rede", ligado ? "sim" : "nao");
+    $("festaNome").textContent = S.festa; $("festaNome").hidden = !S.festa;
     $("aviso").textContent = S.aviso; $("aviso").hidden = !S.aviso;
     lista($("filaEspera"), S.fila, 5, "Leia o QR code e escolha a primeira música.");
     lista($("filaLado"), S.fila, 4, "Ninguém na fila ainda.");
@@ -194,6 +201,8 @@
   $("bContinua").addEventListener("click", function () { comeca(true); });
   $("bPausa").addEventListener("click", pausa);
   $("bPula").addEventListener("click", pula);
+  FESTA.varal($("varal1"), 18); FESTA.varal($("varal2"), 18);
+  FESTA.mascote($("mInicio"), "festa"); FESTA.mascote($("mEspera"), "parado"); FESTA.mascote($("mChama"), "cantando");
   var v = CG.pega("festa");
   if (v && Date.now() - v.quando < 12 * 3600e3 && ((v.fila || []).length || (v.placar || []).length)) $("bContinua").hidden = false;
   ($("bContinua").hidden ? $("bNova") : $("bContinua")).focus();

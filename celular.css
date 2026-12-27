@@ -49,3 +49,14 @@ nav button{flex:1;min-height:60px;font-size:14px;color:#3b4680}
 nav [aria-current=page]{background:var(--azul);color:#fff}
 #aviso{position:fixed;left:16px;right:16px;bottom:calc(80px + env(safe-area-inset-bottom));background:var(--noite);color:#fff;font-weight:700;padding:16px;border-radius:6px;text-align:center}
 #vez .barra{background:#fff}#vez .barra i{background:var(--azul)}
+#entrada{background:radial-gradient(ellipse at 50% 110%,#3a55e6 0,var(--azul) 60%,#14227e 100%)}
+#entrada h1{font-size:15vw;padding-top:16px;margin-bottom:0;text-shadow:3px 3px 0 var(--tomate),6px 6px 0 var(--noite);transform:rotate(-3deg)}
+#mEntrada{height:38vh;margin:auto;animation:danca .9s ease-in-out infinite alternate;transform-origin:50% 100%}
+@keyframes danca{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+.autor{text-align:center;font-size:14px;padding:16px;color:#3b4680}
+#entrada .autor{color:#fff;padding-bottom:0}
+header b span:before{display:none!important}header small{color:var(--risco)}
+#vez{position:relative;overflow:hidden}
+#mVez{position:absolute;right:4px;top:6px;width:88px;animation:danca .5s ease-in-out infinite alternate;transform-origin:50% 100%}
+#vez h1,#vezTitulo,#vezMsg{padding-right:92px}
+@media (prefers-reduced-motion:reduce){.mascote{animation:none!important}}

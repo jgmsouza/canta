@@ -4,6 +4,13 @@ window.CONFIG = {
   // Vazia: o app continua funcionando, mas a pessoa cola o link do vídeo.
   chaveYoutube: "AIzaSyDRPeqWSHRVzcFlDc2Hc2BlRyMmLfOVrxs",
 
+  // Mude para true depois de enviar seus desenhos para a pasta mascote:
+  // parado.png, cantando.png, festa.png e triste.png (fundo transparente).
+  mascotePNG: false,
+
+  // Sons da contagem, do suspense e das palmas na TV.
+  sons: true,
+
   // Segundos de "prepara" antes de cada música.
   segundosChamada: 8,
 

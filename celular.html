@@ -12,18 +12,21 @@
 <body>
 <main id="entrada">
   <h1>Canta<br>Galera</h1>
+  <img class="mascote" src="mascote/parado.svg" id="mEntrada" alt="">
   <form id="fNome">
     <label for="nome">Como te chamam na festa?</label>
     <input id="nome" maxlength="20" autocomplete="nickname" required>
     <button class="botao">Entrar na festa</button>
   </form>
   <p id="semSala" hidden>Para entrar, leia o QR code que aparece na TV.</p>
+  <p class="autor">Criado por Guilherme Medeiros</p>
 </main>
 
 <div id="app" hidden>
-  <header><b id="meuNome"></b><span id="ligacao" role="status">Procurando a TV…</span></header>
+  <header><b><span id="meuNome"></span><small id="festaNome"></small></b><span id="ligacao" role="status">Procurando a TV…</span></header>
 
   <section id="vez" hidden>
+    <img class="mascote" id="mVez" alt="">
     <h1>É a sua vez!</h1>
     <p id="vezTitulo"></p>
     <p id="vezMsg"></p>
@@ -49,6 +52,7 @@
   <section id="p-fila" hidden><h2>Fila</h2><ol id="lista" class="itens"></ol><p id="filaVazia" class="dica">Ninguém na fila. A próxima pode ser sua.</p></section>
   <section id="p-placar" hidden><h2>Melhores da noite</h2><ol id="ranking" class="itens"></ol><p id="placarVazio" class="dica">As notas aparecem aqui depois da primeira música.</p></section>
 
+  <p class="autor">Criado por Guilherme Medeiros</p>
   <nav><button id="a-cantar" aria-current="page">Cantar</button><button id="a-fila">Fila<span id="qtd"></span></button><button id="a-placar">Placar</button></nav>
 </div>
 <p id="aviso" role="status" hidden></p>
@@ -56,6 +60,7 @@
 <script src="lib/mqtt.js"></script>
 <script src="js/comum.js"></script>
 <script src="js/nota.js"></script>
+<script src="js/festa.js"></script>
 <script src="js/celular.js"></script>
 </body>
 </html>

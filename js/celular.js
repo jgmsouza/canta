@@ -126,6 +126,7 @@
     document.body.setAttribute("data-rede", on ? "sim" : "nao");
     $("ligacao").textContent = on ? "Ligado na TV" : "Procurando a TV…";
     if (!E) return;
+    $("festaNome").textContent = CG.limpa(E.festa, 32);
     var a = E.atual, minha = a && a.uid === uid && E.fase !== "nota", chefe = E.dono === uid;
     if (mic && (!a || a.id !== mic.item || E.fase === "nota")) desligaMic();
     $("vez").hidden = !minha;
@@ -167,5 +168,6 @@
   window.addEventListener("hashchange", function () { location.reload(); });
   if (!/^[a-z0-9]{10}$/.test(sala) || !CONFIG.servidores[servidor]) { $("fNome").hidden = true; $("semSala").hidden = false; }
   $("nome").value = nome;
+  FESTA.mascote($("mEntrada"), "parado"); FESTA.mascote($("mVez"), "cantando");
   $("fLink").hidden = !!CONFIG.chaveYoutube;
 })();
