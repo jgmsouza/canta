@@ -4,7 +4,7 @@
   "use strict";
   var POSES = { esperando: "parado", cantando: "cantando", comemorando: "festa", triste: "triste" };
   // Poses extras: só entram se estiverem em CONFIG.posesExtras. Sem elas, usa a pose do lado direito.
-  var EXTRAS = { trofeu: "comemorando", aprovando: "esperando", apontando: "cantando", dj: "esperando", surpreso: "cantando", coracao: "", rindo: "" };
+  var EXTRAS = { trofeu: "comemorando", aprovando: "esperando", apontando: "cantando", dj: "esperando", dormindo: "esperando", surpreso: "cantando", coracao: "", rindo: "" };
   var el = CG.el, tem = {};
   (CONFIG.posesExtras || []).forEach(function (n) { if (n in EXTRAS) { POSES[n] = n; tem[n] = true; } });
 

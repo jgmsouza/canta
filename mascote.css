@@ -5,7 +5,10 @@
 .masc-img{display:block;height:100%;width:auto;max-width:none;position:relative}
 .masc-cauda{position:absolute;left:0;top:0;height:100%;width:auto;max-width:none}
 .p-esperando .masc-cauda{transform-origin:23% 72%}.p-cantando .masc-cauda{transform-origin:19.5% 71%}.p-comemorando .masc-cauda{transform-origin:27% 71%}
-[data-estado=esperando] .p-esperando,[data-estado=cantando] .p-cantando,[data-estado=comemorando] .p-comemorando,[data-estado=triste] .p-triste,[data-estado=trofeu] .p-trofeu,[data-estado=aprovando] .p-aprovando,[data-estado=apontando] .p-apontando,[data-estado=coracao] .p-coracao,[data-estado=rindo] .p-rindo,[data-estado=dj] .p-dj,[data-estado=surpreso] .p-surpreso{opacity:1}
+[data-estado=esperando] .p-esperando,[data-estado=cantando] .p-cantando,[data-estado=comemorando] .p-comemorando,[data-estado=triste] .p-triste,[data-estado=trofeu] .p-trofeu,[data-estado=aprovando] .p-aprovando,[data-estado=apontando] .p-apontando,[data-estado=coracao] .p-coracao,[data-estado=rindo] .p-rindo,[data-estado=dj] .p-dj,[data-estado=surpreso] .p-surpreso,[data-estado=dormindo] .p-dormindo{opacity:1}
+.p-dormindo{height:78%}
+[data-estado=dormindo] .p-dormindo .masc-img{animation:m-dorme 4.2s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes m-dorme{0%,100%{transform:scale(1)}50%{transform:scale(1.008,1.022)}}
 [data-estado=aprovando] .masc-corpo,[data-estado=apontando] .masc-corpo,[data-estado=coracao] .masc-corpo,[data-estado=rindo] .masc-corpo,[data-estado=dj] .masc-corpo{animation:m-canta 1.6s ease-in-out infinite alternate}
 /* esperando: respira, balança a cabeça de leve e abana a cauda */
 [data-estado=esperando] .masc-corpo{animation:m-olha 6s ease-in-out infinite}

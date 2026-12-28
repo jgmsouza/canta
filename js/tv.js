@@ -208,8 +208,9 @@
   var LUGAR = { espera: "mEspera", chamada: "mChama", tocando: "mShow", nota: "mNota" }, POSE = { espera: "esperando", chamada: "apontando", tocando: "cantando" };
   function desenha() {
     document.body.setAttribute("data-fase", S.fase);
+    sono();
     document.body.setAttribute("data-rede", ligado ? "sim" : "nao");
-    masc.mover($(LUGAR[S.fase])); if (POSE[S.fase] && !masc.reagindo) masc.estado(S.fase === "espera" && S.dono ? "dj" : POSE[S.fase]);
+    masc.mover($(LUGAR[S.fase])); if (POSE[S.fase] && !masc.reagindo) masc.estado(S.fase === "espera" && S.dono ? (sono() ? "dormindo" : "dj") : POSE[S.fase]);
     $("festaNome").textContent = S.festa; $("festaNome").hidden = !S.festa;
     $("aviso").textContent = S.aviso; $("aviso").hidden = !S.aviso;
     lista($("filaEspera"), S.fila, 5, S.dono ? "A fila está vazia. Quem é o próximo?" : "Leia o QR code e escolha a primeira música.");
@@ -234,6 +235,13 @@
     }
     $("bPausa").textContent = S.pausado ? "Tocar" : "Pausar";
     desenhaVoz();
+  }
+  // Fila vazia há mais de um minuto: o mascote cochila até alguém escolher música.
+  var parada = 0;
+  function sono() {
+    if (S.fila.length || S.fase !== "espera") { parada = 0; return false; }
+    if (!parada) { parada = Date.now(); clearTimeout(sono.t); sono.t = setTimeout(function () { if (parada) desenha(); }, 65000); }
+    return Date.now() - parada > 60000;
   }
   function desenhaVoz() {
     $("medidor").hidden = !voz; $("semVoz").hidden = !!voz;
