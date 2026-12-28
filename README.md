@@ -1,8 +1,30 @@
-# Canta Galera
+# 🎤 Canta Galera
 
-Karaokê em casa: a TV toca o vídeo do YouTube e a turma escolhe as músicas pelo celular, lendo um QR code.
+**Karaokê de festa no navegador.** A TV toca a música, a turma escolhe pelo celular lendo um QR code, e um vira-lata caramelo dá a nota. Sem instalar nada e sem cadastro.
 
-Criado por Guilherme Medeiros.
+### [▶ Testar agora](https://jgmsouza.github.io/canta/)
+
+![Demonstração: TV e celular durante uma festa](imagens/demo.gif)
+
+*Na demonstração, o vídeo da música foi trocado por um exemplo.*
+
+- **Fila pelo celular:** cada convidado busca e escolhe a música no próprio aparelho.
+- **Nota pela voz:** o celular de quem canta escuta e pontua. O áudio não sai dele.
+- **Mascote que reage:** canta, comemora, leva susto e dorme quando a fila esvazia.
+- **Placar da noite,** recordes, confete e reações da galera na tela.
+- **Várias festas ao mesmo tempo,** cada uma com o próprio QR code.
+- **Mensagens cifradas** entre a TV e os celulares.
+- **Modo leve** para TV ou stick mais fraco.
+
+Criado por **Guilherme Medeiros**.
+
+## In English
+
+**Canta Galera** ("sing, everyone") is a browser-based karaoke party game. Open it on a TV or laptop, guests scan a QR code, queue YouTube karaoke videos from their phones and get a voice-based score. No install, no sign-up, no build step: plain HTML, CSS and JavaScript on GitHub Pages.
+
+- **Scoring** runs on the singer's phone with the Web Audio API (pitch detection by autocorrelation). It does not know the song's melody, so the score is approximate and meant for fun.
+- **Sync** goes through public MQTT brokers over WebSocket. Messages are encrypted (AES-GCM) and signed (ECDSA); the room secret lives only in the QR code.
+- **Run your own:** fork the repo, enable GitHub Pages and put your own YouTube Data API key in `config.js`. The interface is in Brazilian Portuguese; translations are welcome.
 
 ## Publicar no GitHub Pages
 
@@ -22,6 +44,8 @@ Sem isso, cada pessoa copia o link do vídeo no YouTube e cola no app.
    - Restrição de aplicativo: **Sites**, com `https://SEU-USUARIO.github.io/*`
    - Restrição de API: somente **YouTube Data API v3**
 5. Cole a chave em `config.js`, no campo `chaveYoutube`.
+
+**Vai usar uma cópia deste projeto?** Troque a chave do `config.js` pela sua. A que está aqui só funciona no site original.
 
 A cota gratuita tem limite diário de buscas. Quando acaba, o app volta para o modo de colar o link.
 
@@ -69,3 +93,11 @@ O app **não conhece a melodia** de cada música. A afinação mede se as notas 
 ## Bibliotecas
 
 [MQTT.js](https://github.com/mqttjs/MQTT.js) e [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator), licença MIT. Fontes Bungee e Barlow, licença SIL OFL.
+
+## Ajude o projeto
+
+Achou um defeito ou teve uma ideia? Abra uma [Issue](https://github.com/jgmsouza/canta/issues). Gostou? Deixe uma ⭐ no alto da página, que ajuda outras pessoas a encontrarem o projeto.
+
+## Licença
+
+O código usa a [licença MIT](LICENSE): pode usar, mudar e distribuir, mantendo o crédito. Os desenhos do mascote (pasta `mascote`) e as imagens de `imagens` não entram nessa licença; peça autorização para usar em outro projeto. Os vídeos são do YouTube e pertencem aos respectivos donos.
