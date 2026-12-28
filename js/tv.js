@@ -24,13 +24,8 @@
     if (!CG.seguro) { $("soSite").hidden = false; return; }
     S = { segredo: v ? v.segredo : CG.sorteia(20), festa: v ? v.festa || "" : "", fila: v ? v.fila || [] : [], placar: v ? v.placar || [] : [], dono: v ? v.dono || null : null,
       vistos: v ? v.vistos || {} : {}, fase: "espera", atual: null, pausado: false, aviso: "", resultado: null };
-    $("inicio").hidden = true; $("palco").hidden = false;
-    if (!window.YT || !YT.Player) {
-      var s = document.createElement("script"); s.src = "https://www.youtube.com/iframe_api";
-      window.onYouTubeIframeAPIReady = criaPlayer;
-      s.onerror = function () { aviso("Sem acesso ao YouTube. Confira a internet da TV."); };
-      document.head.appendChild(s);
-    }
+    $("inicio").hidden = true; $("palco").classList.remove("fora");
+    if (!player) carregaYT();
     CG.identidade(v && v.eu).then(function (i) {
       eu = i;
       rede = CG.canal({ segredo: S.segredo, eu: eu, ouvir: "pedido", falar: "estado", todos: true, vistos: S.vistos, receber: recebe,
@@ -44,14 +39,22 @@
     }
     desenha(); proxima(); medeTV();
   }
+  // Carrega antes do clique de começar: assim o clique já libera o som do vídeo.
+  function carregaYT() {
+    var s = document.createElement("script"); s.src = "https://www.youtube.com/iframe_api";
+    window.onYouTubeIframeAPIReady = criaPlayer;
+    s.onerror = function () { if (S) aviso("Sem acesso ao YouTube. Confira a internet da TV."); };
+    document.head.appendChild(s);
+  }
   function criaPlayer() {
+    if (player) return;
     player = new YT.Player("video", {
       width: "100%", height: "100%",
       playerVars: { autoplay: 1, controls: 0, rel: 0, playsinline: 1, iv_load_policy: 3, disablekb: 1, origin: location.origin },
       events: {
         onReady: function () { ytPronto = true; proxima(); },
         onStateChange: function (e) {
-          if (S.fase !== "tocando") return;
+          if (!S || S.fase !== "tocando") return;
           if (e.data === 0) termina();
           if (e.data === 1) {
             clearTimeout(vigia); S.pausado = false;
@@ -90,7 +93,7 @@
     }, 8000);
   }
   function falhou(txt) {
-    if (S.fase !== "tocando") return;
+    if (!S || S.fase !== "tocando") return;
     clearTimeout(vigia); S.fase = "espera"; S.atual = null; aviso(txt); muda(); setTimeout(proxima, 4000);
   }
   function termina() {
@@ -117,7 +120,7 @@
         $("notaNum").textContent = Math.round(n * (1 - Math.pow(1 - p, 3)));
         if (p < 1) return;
         clearInterval(sobe); $("nota").className = r.recorde ? "recorde" : "";
-        if (n >= 70 || r.recorde) { masc.estado(n >= 90 || r.recorde ? "trofeu" : n < 80 && masc.tem("aprovando") ? "aprovando" : "comemorando"); FESTA.som.vitoria(); FESTA.confete(r.recorde ? 7500 : 6000); }
+        if (n >= 70 || r.recorde) { masc.estado(n >= 90 || r.recorde ? "trofeu" : masc.tem("aprovando") && n < 80 ? "aprovando" : "comemorando"); FESTA.som.vitoria(); FESTA.confete(r.recorde ? 7500 : 6000); }
         else if (n >= 45) { masc.estado("aprovando"); FESTA.som.valeu(); }
         else { masc.estado("triste"); FESTA.som.ops(); }
       }, 50);
@@ -288,5 +291,6 @@
   masc.mover($("mInicio")).estado("esperando");
   if (festaSalva()) $("bContinua").hidden = false;
   ($("bContinua").hidden ? $("bNova") : $("bContinua")).focus();
+  carregaYT();
   if (location.protocol === "file:" || !CG.seguro) $("soSite").hidden = false;
 })();

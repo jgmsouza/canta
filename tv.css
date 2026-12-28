@@ -140,3 +140,5 @@ aside .bola{display:none}
 .leve #inicio,.leve #espera,.leve #nota{background:var(--azul)}
 .leve #chamada:before,.leve #nota:before{display:none}
 @media (max-width:700px) and (orientation:portrait){#bLeve{font-size:16px;padding:12px 16px;margin-bottom:16px}}
+#palco.fora{position:fixed;left:0;top:0;width:100%;visibility:hidden;pointer-events:none;z-index:-2}
+#palco.fora #espera{visibility:hidden}

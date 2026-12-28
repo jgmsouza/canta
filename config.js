@@ -10,7 +10,7 @@ window.CONFIG = {
 
   // Poses extras já enviadas para a pasta mascote, com estes nomes de arquivo:
   // trofeu, aprovando, apontando, coracao, rindo. Exemplo: ["trofeu", "rindo"]
-  posesExtras: ["trofeu"],
+  posesExtras: ["trofeu", "aprovando"],
 
   // Sons da contagem, do suspense e das palmas na TV.
   sons: true,
