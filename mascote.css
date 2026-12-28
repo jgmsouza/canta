@@ -5,8 +5,8 @@
 .masc-img{display:block;height:100%;width:auto;max-width:none;position:relative}
 .masc-cauda{position:absolute;left:0;top:0;height:100%;width:auto;max-width:none}
 .p-esperando .masc-cauda{transform-origin:23% 72%}.p-cantando .masc-cauda{transform-origin:19.5% 71%}.p-comemorando .masc-cauda{transform-origin:27% 71%}
-[data-estado=esperando] .p-esperando,[data-estado=cantando] .p-cantando,[data-estado=comemorando] .p-comemorando,[data-estado=triste] .p-triste,[data-estado=trofeu] .p-trofeu,[data-estado=aprovando] .p-aprovando,[data-estado=apontando] .p-apontando,[data-estado=coracao] .p-coracao,[data-estado=rindo] .p-rindo{opacity:1}
-[data-estado=aprovando] .masc-corpo,[data-estado=apontando] .masc-corpo,[data-estado=coracao] .masc-corpo,[data-estado=rindo] .masc-corpo{animation:m-canta 1.6s ease-in-out infinite alternate}
+[data-estado=esperando] .p-esperando,[data-estado=cantando] .p-cantando,[data-estado=comemorando] .p-comemorando,[data-estado=triste] .p-triste,[data-estado=trofeu] .p-trofeu,[data-estado=aprovando] .p-aprovando,[data-estado=apontando] .p-apontando,[data-estado=coracao] .p-coracao,[data-estado=rindo] .p-rindo,[data-estado=dj] .p-dj,[data-estado=surpreso] .p-surpreso{opacity:1}
+[data-estado=aprovando] .masc-corpo,[data-estado=apontando] .masc-corpo,[data-estado=coracao] .masc-corpo,[data-estado=rindo] .masc-corpo,[data-estado=dj] .masc-corpo{animation:m-canta 1.6s ease-in-out infinite alternate}
 /* esperando: respira, balança a cabeça de leve e abana a cauda */
 [data-estado=esperando] .masc-corpo{animation:m-olha 6s ease-in-out infinite}
 [data-estado=esperando] .p-esperando .masc-img,[data-estado=esperando] .p-esperando .masc-cauda{animation:m-respira 3.4s ease-in-out infinite}
@@ -36,6 +36,7 @@
 .masc-estrelas i:nth-child(4){left:-2%;top:48%;animation-delay:.9s!important}.masc-estrelas i:nth-child(5){left:88%;top:52%;animation-delay:.5s!important}.masc-estrelas i:nth-child(6){left:72%;top:-2%;animation-delay:.15s!important}
 [data-estado=comemorando] .masc-estrelas i,[data-estado=trofeu] .masc-estrelas i{animation:m-estrela 1.5s ease-out 4 both}
 @keyframes m-estrela{0%{opacity:0;transform:scale(.2) rotate(-40deg)}35%{opacity:1;transform:scale(1.1) rotate(0)}100%{opacity:0;transform:scale(.8) rotate(30deg) translateY(-40%)}}
+[data-estado=surpreso] .masc-corpo{animation:m-entra .5s cubic-bezier(.2,1.6,.4,1) both,m-olha 2.2s ease-in-out .5s infinite}
 /* triste: inclinado, balança a cabeça devagar e pinga uma lágrima */
 [data-estado=triste] .masc-corpo{animation:m-triste 3.6s ease-in-out infinite alternate}
 @keyframes m-triste{from{transform:rotate(2deg) skewX(-1deg)}to{transform:rotate(3.5deg) skewX(1.5deg)}}

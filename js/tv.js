@@ -114,7 +114,7 @@
     $("nota").className = r.semVoz ? "semvoz" : "suspense";
     if (r.semVoz) { masc.estado("esperando"); FESTA.som.valeu(); }
     else {
-      $("notaNum").textContent = "0"; masc.estado("cantando"); FESTA.som.rufo(2.4);
+      $("notaNum").textContent = "0"; masc.estado("surpreso"); FESTA.som.rufo(2.4);
       var t0 = Date.now(), n = r.nota, sobe = setInterval(function () {
         var p = Math.min(1, (Date.now() - t0) / 2400);
         $("notaNum").textContent = Math.round(n * (1 - Math.pow(1 - p, 3)));
@@ -173,7 +173,8 @@
       case "pausa": if (manda || canta) pausa(); break;
       case "emoji":
         if (CG.EMOJIS.indexOf(m.e) < 0) return;
-        voa(m.e, nome); if (m.e !== "🙉" && S.fase === "tocando") masc.reagir(m.e === "❤️" ? "coracao" : m.e === "😂" ? "rindo" : "pulo"); break;
+        voa(m.e, nome); if (m.e !== "🙉" && S.fase === "tocando") masc.reagir(m.e === "❤️" ? "coracao" : m.e === "😂" ? "rindo" : "pulo");
+        if (m.e === "🙉" && S.fase === "tocando") masc.reagir("surpreso"); break;
       case "voz":
         if (!canta || S.fase !== "tocando" || m.item !== S.atual.id) return;
         voz = { nota: inteiro(m.nota), fim: inteiro(m.fim), ouviu: m.ouviu === true, nivel: Math.max(0, Math.min(1, +m.nivel || 0)) };
@@ -208,7 +209,7 @@
   function desenha() {
     document.body.setAttribute("data-fase", S.fase);
     document.body.setAttribute("data-rede", ligado ? "sim" : "nao");
-    masc.mover($(LUGAR[S.fase])); if (POSE[S.fase] && !masc.reagindo) masc.estado(POSE[S.fase]);
+    masc.mover($(LUGAR[S.fase])); if (POSE[S.fase] && !masc.reagindo) masc.estado(S.fase === "espera" && S.dono ? "dj" : POSE[S.fase]);
     $("festaNome").textContent = S.festa; $("festaNome").hidden = !S.festa;
     $("aviso").textContent = S.aviso; $("aviso").hidden = !S.aviso;
     lista($("filaEspera"), S.fila, 5, S.dono ? "A fila está vazia. Quem é o próximo?" : "Leia o QR code e escolha a primeira música.");
