@@ -6,7 +6,7 @@
   var partes = location.hash.slice(1).split("."), segredo = partes[0], tvPid = partes[1] || "";
   var eu = null, pid = "", nome = CG.pega("nome") || "";
   var E = null, rede = null, visto = 0, ultimaBusca = "", batizou = CG.pega("batizou") === segredo, editaFesta = false, pedido = null, vezDe = "";
-  var masc = new MascotController();
+  var masc = new MascotController(["esperando", "cantando"]);
 
   function manda(t, extra, leve) {
     var m = { t: t, nome: nome };

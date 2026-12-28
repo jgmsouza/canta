@@ -120,7 +120,7 @@
         $("notaNum").textContent = Math.round(n * (1 - Math.pow(1 - p, 3)));
         if (p < 1) return;
         clearInterval(sobe); $("nota").className = r.recorde ? "recorde" : "";
-        if (n >= 70 || r.recorde) { masc.estado(n >= 90 || r.recorde ? "trofeu" : masc.tem("aprovando") && n < 80 ? "aprovando" : "comemorando"); FESTA.som.vitoria(); FESTA.confete(r.recorde ? 7500 : 6000); }
+        if (n >= 70 || r.recorde) { masc.estado(n >= 97 ? "notadez" : n >= 90 || r.recorde ? "trofeu" : masc.tem("aprovando") && n < 80 ? "aprovando" : "comemorando"); FESTA.som.vitoria(); FESTA.confete(r.recorde ? 7500 : 6000); }
         else if (n >= 45) { masc.estado("aprovando"); FESTA.som.valeu(); }
         else { masc.estado("triste"); FESTA.som.ops(); }
       }, 50);
@@ -248,7 +248,7 @@
     if (voz) { $("vozNota").textContent = voz.ouviu ? voz.nota : "…"; $("vozNivel").style.transform = "scaleX(" + voz.nivel + ")"; }
   }
   function frase(n) {
-    return n >= 90 ? "Pode gravar o disco!" : n >= 80 ? "A galera pediu bis!" : n >= 70 ? "Mandou bem!" : n >= 60 ? "Diversão garantida!" : n >= 50 ? "Cantou do seu jeito!" : "Valeu pela coragem!";
+    return n >= 97 ? "Nota dez!" : n >= 90 ? "Pode gravar o disco!" : n >= 80 ? "A galera pediu bis!" : n >= 70 ? "Mandou bem!" : n >= 60 ? "Diversão garantida!" : n >= 50 ? "Cantou do seu jeito!" : "Valeu pela coragem!";
   }
   function voa(e, nome) {
     var d = el("div", { "class": "voa" }, [el("span", { texto: e }), el("small", { texto: nome })]);
@@ -297,7 +297,7 @@
   $("bPausa").addEventListener("click", pausa);
   $("bPula").addEventListener("click", pula);
   FESTA.varal($("varal1"), 18); FESTA.varal($("varal2"), 18);
-  masc.mover($("mInicio")).estado("esperando");
+  masc.mover($("mInicio")).estado("apresentando");
   if (festaSalva()) $("bContinua").hidden = false;
   ($("bContinua").hidden ? $("bNova") : $("bContinua")).focus();
   carregaYT();

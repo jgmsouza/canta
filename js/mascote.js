@@ -4,17 +4,18 @@
   "use strict";
   var POSES = { esperando: "parado", cantando: "cantando", comemorando: "festa", triste: "triste" };
   // Poses extras: só entram se estiverem em CONFIG.posesExtras. Sem elas, usa a pose do lado direito.
-  var EXTRAS = { trofeu: "comemorando", aprovando: "esperando", apontando: "cantando", dj: "esperando", dormindo: "esperando", surpreso: "cantando", coracao: "", rindo: "" };
+  var EXTRAS = { apresentando: "esperando", notadez: "trofeu", trofeu: "comemorando", aprovando: "esperando", apontando: "cantando", dj: "esperando", dormindo: "esperando", surpreso: "cantando", coracao: "", rindo: "" };
   var el = CG.el, tem = {};
   (CONFIG.posesExtras || []).forEach(function (n) { if (n in EXTRAS) { POSES[n] = n; tem[n] = true; } });
 
-  function MascotController() {
+  // so: lista de estados que esta tela usa (o celular carrega só dois).
+  function MascotController(so) {
     var self = this;
     this.el = el("div", { "class": "masc", "aria-hidden": "true" });
     this.corpo = el("div", { "class": "masc-corpo" });
     this.el.appendChild(this.corpo);
     this.poses = {}; this.voz = 0; this.ultimoPulo = 0; this.atual = "";
-    Object.keys(POSES).forEach(function (e) {
+    Object.keys(POSES).filter(function (e) { return !so || so.indexOf(e) >= 0; }).forEach(function (e) {
       var nome = POSES[e], p = el("div", { "class": "masc-pose p-" + e });
       if (CONFIG.mascotePNG && e !== "triste" && !tem[e]) {
         var rabo = el("img", { "class": "masc-cauda", alt: "", src: "mascote/" + nome + "-cauda.png" });
@@ -22,19 +23,19 @@
         p.appendChild(rabo);
       }
       var img = el("img", { "class": "masc-img", alt: "" });
-      img.onerror = function () { img.onerror = null; if (tem[e]) { tem[e] = false; delete POSES[e]; return p.remove(); } img.src = "mascote/" + nome + ".svg"; };
+      img.onerror = function () { img.onerror = null; if (tem[e]) { tem[e] = false; delete POSES[e]; delete self.poses[e]; if (self.atual === e) { self.atual = ""; self.estado(e); } return p.remove(); } img.src = "mascote/" + nome + ".svg"; };
       img.src = "mascote/" + nome + (CONFIG.mascotePNG ? ".png" : ".svg");
       p.appendChild(img);
       if (e === "cantando") p.appendChild(el("div", { "class": "masc-ondas" }, [el("i"), el("i"), el("i")]));
       if (e === "triste") p.appendChild(el("i", { "class": "masc-lagrima" }));
-      if (e === "comemorando" || e === "trofeu") p.appendChild(el("div", { "class": "masc-estrelas" }, [1, 2, 3, 4, 5, 6].map(function () { return el("i", { texto: "★" }); })));
+      if (e === "comemorando" || e === "trofeu" || e === "notadez") p.appendChild(el("div", { "class": "masc-estrelas" }, [1, 2, 3, 4, 5, 6].map(function () { return el("i", { texto: "★" }); })));
       self.poses[e] = p; self.corpo.appendChild(p);
     });
     this.estado("esperando");
   }
   MascotController.prototype.mover = function (lugar) { if (this.el.parentNode !== lugar) lugar.appendChild(this.el); return this; };
   MascotController.prototype.estado = function (e) {
-    if (!POSES[e]) e = EXTRAS[e];
+    while (e && !this.poses[e]) e = EXTRAS[e]; // sem o desenho, cai para a pose parecida
     if (!e || e === this.atual) return this;
     this.atual = e; this.el.setAttribute("data-estado", e);
     return this;

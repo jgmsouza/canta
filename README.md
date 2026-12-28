@@ -41,7 +41,7 @@ Um único componente (`js/mascote.js`, `MascotController`) mostra quatro estados
 
 - Os desenhos ficam em `mascote`: `parado.png`, `cantando.png`, `festa.png` e `triste.png`, com fundo transparente.
 - Os arquivos `-cauda.png` são a cauda separada, para ela abanar. Se trocar um desenho, apague a cauda dele.
-- Poses extras (`trofeu`, `aprovando`, `apontando`, `dj`, `surpreso`, `dormindo`, `coracao`, `rindo`): envie o PNG para a pasta e escreva o nome em `posesExtras`, no `config.js`.
+- Poses extras (`trofeu`, `aprovando`, `apontando`, `dj`, `surpreso`, `dormindo`, `coracao`, `rindo`, `apresentando`, `notadez`): envie o PNG para a pasta e escreva o nome em `posesExtras`, no `config.js`.
 
 ## Como a nota é calculada
 

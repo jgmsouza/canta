@@ -81,7 +81,7 @@ footer button{border:.15vw solid var(--risco);border-radius:6px;padding:.8vw 1.4
 #inicio h1{font-size:9.6vw;flex:none;transform:rotate(-4deg);text-shadow:.35vw .35vw 0 var(--tomate),.7vw .7vw 0 var(--noite)}
 #inicio:before,#espera:before{height:5vw;background-size:5vw 5vw}
 #inicio{justify-content:space-between;padding:3vw 4vw 5vw}
-#mInicio{width:23vw;height:32vw;margin:0 1vw;font-size:1.6vw}
+#mInicio{width:23vw;height:29vw;margin:0 1.6vw 0 0;font-size:1.6vw}
 .abrir{width:27vw}.abrir p{margin-bottom:1.2vw}
 .abrir label{display:block;font-size:1.4vw;margin-bottom:.4vw}
 .abrir input{width:100%;padding:.9vw 1vw;margin-bottom:1.2vw;border:0;border-radius:6px;color:var(--noite);background:#fff;font-size:1.6vw}
