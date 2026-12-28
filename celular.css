@@ -31,8 +31,8 @@ h2{font-size:24px;margin-bottom:16px;color:var(--azul)}
 .campo{display:flex}
 .campo input{border-radius:6px 0 0 6px}
 .campo button{flex:none;background:var(--azul);color:#fff;font-weight:700;padding:0 16px;border-radius:0 6px 6px 0}
-#ideias{display:flex;flex-wrap:wrap;margin:12px -4px 16px}
-#ideias button{margin:4px;padding:0 14px;min-height:44px;border:1px solid var(--risco);background:#fff;border-radius:6px}
+.fichas{display:flex;flex-wrap:wrap;margin:12px -4px 16px}
+.fichas button{margin:4px;padding:0 14px;min-height:44px;border:1px solid var(--risco);background:#fff;border-radius:6px}
 .dica{color:#3b4680;margin:12px 0}
 .achado{display:flex;width:100%;align-items:center;text-align:left;padding:8px 0;border-bottom:1px solid var(--risco)}
 .achado img{flex:none;width:112px;height:63px;object-fit:cover;background:var(--risco);margin-right:12px;border-radius:3px}
@@ -51,17 +51,39 @@ nav [aria-current=page]{background:var(--azul);color:#fff}
 #vez .barra{background:#fff}#vez .barra i{background:var(--azul)}
 #entrada{background:radial-gradient(ellipse at 50% 110%,#3a55e6 0,var(--azul) 60%,#14227e 100%)}
 #entrada h1{font-size:15vw;padding-top:16px;margin-bottom:0;text-shadow:3px 3px 0 var(--tomate),6px 6px 0 var(--noite);transform:rotate(-3deg)}
-#mEntrada{height:38vh;margin:auto;animation:danca .9s ease-in-out infinite alternate;transform-origin:50% 100%}
-@keyframes danca{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+#mEntrada{height:36vh;width:80%;margin:auto}
 .autor{text-align:center;font-size:14px;padding:16px;color:#3b4680}
 #entrada .autor{color:#fff;padding-bottom:0}
 header b span:before{display:none!important}header small{color:var(--risco)}
 #vez{position:relative;overflow:hidden}
-#mVez{position:absolute;right:4px;top:6px;width:88px;animation:danca .5s ease-in-out infinite alternate;transform-origin:50% 100%}
+#mVez{position:absolute;right:0;top:10px;width:104px;height:128px;font-size:9px}
 #vez h1,#vezTitulo,#vezMsg{padding-right:92px}
-@media (prefers-reduced-motion:reduce){.mascote{animation:none!important}}
 #fFesta{background:var(--gema);padding:20px 16px}
 #fFesta .dupla{display:flex;margin-top:12px}
 #fFesta .botao{flex:1;background:var(--azul);color:#fff}
 #bSemNome{flex:none;padding:0 16px;font-weight:700}
-#bNomeFesta{display:block;margin:0 auto;padding:0 16px;color:var(--azul);font-weight:700;text-decoration:underline}
+.solto{display:block;margin:0 auto;padding:0 16px;color:var(--azul);font-weight:700;text-decoration:underline}
+
+/* ---- Versão 2 ---- */
+.bola{display:inline-flex;align-items:center;justify-content:center;flex:none;width:32px;height:32px;border-radius:50%;font:700 16px/1 Barlow,sans-serif;font-style:normal;color:var(--noite);margin-right:10px}
+#minhaBola{font-style:normal;flex:none}header b{flex:1;min-width:0}
+.itens .meu{background:#fff3c9;margin:0 -16px;padding-left:16px;padding-right:16px}
+.itens b{min-width:36px;margin-right:8px}
+#posicao{display:flex;flex-wrap:wrap;align-items:center;background:#fff3c9;padding:12px 16px}
+#posicao b{flex:1;margin-right:8px}
+#posicao button{background:var(--azul);color:#fff;font-weight:700;padding:0 14px;border-radius:6px}
+#teste{background:#fff;border-bottom:4px solid var(--gema)}
+#testeMsg{font-size:20px;font-weight:700;min-height:56px}
+#teste .barra{height:20px;margin-bottom:16px;background:var(--risco)}#teste .barra i{background:#1f9d5c}
+#teste .botao{margin-top:4px}
+#teste .dupla{display:flex}#teste .dupla button{flex:1;font-weight:700;color:var(--azul)}
+.rot{font-weight:700;margin-bottom:6px}
+.sens{display:flex;margin-bottom:8px}
+.sens button{flex:1;border:2px solid var(--azul);background:#fff;font-weight:700}
+.sens button+button{border-left:0}.sens button:first-child{border-radius:6px 0 0 6px}.sens button:last-child{border-radius:0 6px 6px 0}
+.sens [aria-pressed=true]{background:var(--azul);color:#fff}
+#vez .rot{font-size:14px;font-weight:500;margin:0}
+#vez .barra i{transition:transform .12s linear}
+.ouvindo #vez .barra{box-shadow:0 0 0 3px #1f9d5c}
+h3{font-size:16px;margin-bottom:0}.fichas button{text-align:left}
+#blocoMinhas .fichas{margin-top:4px}#minhas button{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}

@@ -81,7 +81,7 @@ footer button{border:.15vw solid var(--risco);border-radius:6px;padding:.8vw 1.4
 #inicio h1{font-size:9.6vw;flex:none;transform:rotate(-4deg);text-shadow:.35vw .35vw 0 var(--tomate),.7vw .7vw 0 var(--noite)}
 #inicio:before,#espera:before{height:5vw;background-size:5vw 5vw}
 #inicio{justify-content:space-between;padding:3vw 4vw 5vw}
-#mInicio{width:21vw;margin:0 1vw;animation:danca .9s ease-in-out infinite alternate;transform-origin:50% 100%}
+#mInicio{width:23vw;height:32vw;margin:0 1vw;font-size:1.6vw}
 .abrir{width:27vw}.abrir p{margin-bottom:1.2vw}
 .abrir label{display:block;font-size:1.4vw;margin-bottom:.4vw}
 .abrir input{width:100%;padding:.9vw 1vw;margin-bottom:1.2vw;border:0;border-radius:6px;color:var(--noite);background:#fff;font-size:1.6vw}
@@ -90,30 +90,53 @@ footer button{border:.15vw solid var(--risco);border-radius:6px;padding:.8vw 1.4
 .varal i{width:1.7vw;height:2.4vw;border-radius:40% 40% 50% 50%;background:#ffc71f;border-top:.7vw solid var(--noite);animation:pisca 1.6s steps(2,jump-none) infinite}
 .varal i:nth-child(4n+2){background:#ff5a3c;animation-delay:-.4s}.varal i:nth-child(4n+3){background:#35d08a;animation-delay:-.8s}.varal i:nth-child(4n){background:#ff7ab8;animation-delay:-1.2s}
 @keyframes pisca{from{opacity:1}to{opacity:.35}}
-@keyframes danca{from{transform:rotate(-4deg)}to{transform:rotate(4deg) translateY(-1vw)}}
 #festaNome{font:400 2.6vw/1.1 Bungee,sans-serif;margin-bottom:.6vw}
 #espera{padding-top:4.5vw}
 #espera .painel h1{font-size:4vw}
 #espera .convite,#espera .convite .qr{width:28vw}#espera .convite .qr{height:28vw}#espera .convite{margin-right:3.5vw}
-#mEspera{width:15vw;flex:none;align-self:flex-end;margin-left:2vw;animation:danca 1.1s ease-in-out infinite alternate;transform-origin:50% 100%}
+#mEspera{width:17vw;height:24vw;flex:none;align-self:flex-end;margin-left:2vw;font-size:1.2vw}
 #chamada{position:relative;overflow:hidden}
 #chamada:before,#nota:before{content:"";position:absolute;left:50%;top:50%;width:160vw;height:160vw;margin:-80vw;background:repeating-conic-gradient(rgba(255,255,255,.22) 0 9deg,transparent 0 18deg);animation:gira 40s linear infinite}
 #nota:before{background:repeating-conic-gradient(rgba(255,255,255,.06) 0 9deg,transparent 0 18deg)}
 #chamada>*,#nota>*{position:relative}
 @keyframes gira{to{transform:rotate(1turn)}}
 #palco #chamada,#palco #nota{padding-left:32vw;overflow:hidden}
-#chamada .mascote,#nota .mascote{position:absolute;left:5vw;bottom:0;width:29vw}
-#chamada .mascote{animation:danca .45s ease-in-out infinite alternate;transform-origin:50% 100%}
-#nota .mascote{animation:danca .6s ease-in-out infinite alternate;transform-origin:50% 100%}
+#chamada .mascote,#nota .mascote{position:absolute;left:4vw;bottom:0;width:29vw;height:41vw;font-size:2vw}
 #chamada h1{font-size:7vw}#chamada p{max-width:60vw}
 #notaNum{font-size:21vw;text-shadow:.6vw .6vw 0 var(--tomate)}
 .suspense #notaNum{animation:treme .12s linear infinite}
 .suspense h1,.suspense #notaTipo{visibility:hidden}
 @keyframes treme{0%{transform:translate(.3vw,0)}50%{transform:translate(-.3vw,.3vw)}100%{transform:translate(0,-.3vw)}}
-.confete{position:fixed;left:0;top:0;pointer-events:none;z-index:4}
+.confete{position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:4}
 @media (max-width:700px) and (orientation:portrait){
- #inicio{padding:48px 24px 72px;justify-content:center;min-height:100%;height:auto}#inicio h1{font-size:15vw;margin-bottom:16px}#mInicio{width:44vw;margin:0 auto 16px}.abrir{width:100%}
+ #inicio{padding:48px 24px 72px;justify-content:center;min-height:100%;height:auto}#inicio h1{font-size:15vw;margin-bottom:16px}#mInicio{width:60vw;height:64vw;margin:0 auto 16px;font-size:12px}.abrir{width:100%}
  .abrir label,.autor{font-size:14px}.abrir input{font-size:16px;padding:14px;margin-bottom:16px}.varal i{width:12px;height:18px;border-top-width:5px}.varal i:nth-child(2n){display:none}.autor{padding:6px 10px}
 }
-@media (prefers-reduced-motion:reduce){.mascote,.varal i,#chamada:before,#nota:before,.suspense #notaNum{animation:none!important}}
+@media (prefers-reduced-motion:reduce){.varal i,#chamada:before,#nota:before,.suspense #notaNum{animation:none!important}}
 #espera .cheia{position:absolute;left:2vw;bottom:1vw;background:var(--noite);color:#fff;font-size:1.3vw;font-weight:700;padding:.6vw 1vw;border-radius:4px}
+
+/* ---- Versão 2 ---- */
+.bola{display:inline-flex;align-items:center;justify-content:center;flex:none;width:2.1vw;height:2.1vw;border-radius:50%;font:700 1.2vw/1 Barlow,sans-serif;color:var(--noite);margin-right:.8vw;align-self:center}
+.linhas .vazio{border:0;color:var(--risco)}
+aside .bola{display:none}
+#mShow{position:absolute;left:2vw;bottom:.4vw;width:16vw;height:18vw;font-size:1vw}
+#ceu{z-index:2}
+#bLeve{font-size:1.4vw;border:.15vw solid var(--risco);border-radius:6px;padding:.7vw 1.2vw;margin-bottom:1vw}
+#bLeve[aria-pressed=true]{background:#fff;color:var(--noite)}
+#vozNivel{transition:transform .5s ease-out}
+/* entradas curtas: quem canta e o resultado chegam em cena */
+[data-fase=chamada] #chamaNome{animation:chega .55s cubic-bezier(.2,1.4,.4,1) both}
+[data-fase=chamada] #chamaTitulo{animation:chega .55s cubic-bezier(.2,1.2,.4,1) .15s both}
+[data-fase=tocando] .quemcanta{animation:chega .5s ease-out both}
+[data-fase=espera] #filaEspera li:first-child{animation:chega .4s ease-out}
+@keyframes chega{from{transform:translateX(8vw);opacity:0}to{transform:none;opacity:1}}
+#notaProx{margin-top:2.2vw;background:var(--noite);padding:.7vw 1.4vw;border-radius:6px;font-weight:700;max-width:58vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.suspense #notaProx{visibility:hidden}
+.semvoz #notaNum{display:none}
+#nota.recorde h1{background:var(--gema);color:var(--noite);padding:.8vw 1.6vw;border-radius:6px;transform:rotate(-2deg)}
+#nota.recorde #notaNum{color:#fff}
+.leve .varal i,.leve #chamada:before,.leve #nota:before,.leve .suspense #notaNum,.leve #palco *{animation-name:none!important}
+.leve .voa{animation-name:voa!important}
+.leve #inicio,.leve #espera,.leve #nota{background:var(--azul)}
+.leve #chamada:before,.leve #nota:before{display:none}
+@media (max-width:700px) and (orientation:portrait){#bLeve{font-size:16px;padding:12px 16px;margin-bottom:16px}}

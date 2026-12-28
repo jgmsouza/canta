@@ -3,36 +3,62 @@
   "use strict";
   var $ = function (i) { return document.getElementById(i); }, el = CG.el;
   var IDEIAS = ["Evidências", "Boate Azul", "Garçom", "Pense em Mim", "Tempo Perdido", "Anna Júlia", "Deixa a Vida Me Levar", "Fio de Cabelo", "Whisky a Go-Go", "Sozinho"];
-  var partes = location.hash.slice(1).split("."), sala = partes[0], servidor = parseInt(partes[1], 10) || 0;
-  var uid = CG.pega("uid") || CG.sorteia(12), nome = CG.pega("nome") || "";
-  var E = null, rede = null, visto = 0, mic = null, aba = "cantar", ultimaBusca = "", batizou = CG.pega("batizou") === sala, editaFesta = false;
-  CG.guarda("uid", uid);
+  var partes = location.hash.slice(1).split("."), segredo = partes[0], tvPid = partes[1] || "";
+  var eu = null, pid = "", nome = CG.pega("nome") || "";
+  var E = null, rede = null, visto = 0, ultimaBusca = "", batizou = CG.pega("batizou") === segredo, editaFesta = false, pedido = null, vezDe = "";
+  var masc = new MascotController();
 
   function manda(t, extra, leve) {
-    var m = { t: t, uid: uid, nome: nome };
-    if (!leve) m.id = CG.sorteia(10);
+    var m = { t: t, nome: nome };
     Object.keys(extra || {}).forEach(function (k) { m[k] = extra[k]; });
-    rede.enviar("pedido", m, leve);
+    if (rede) rede.enviar(m, leve);
   }
-  function aviso(t) { $("aviso").textContent = t; $("aviso").hidden = false; clearTimeout(aviso.t); aviso.t = setTimeout(function () { $("aviso").hidden = true; }, 3500); }
+  function aviso(t) { $("aviso").textContent = t; $("aviso").hidden = false; clearTimeout(aviso.t); aviso.t = setTimeout(function () { $("aviso").hidden = true; }, 3800); }
   function entra() {
     $("entrada").hidden = true; $("app").hidden = false; $("meuNome").textContent = nome;
-    rede = CG.liga(sala, [servidor], "estado", function () { manda("oi"); }, function () { visto = 0; desenha(); });
-    rede.receber = function (m) {
-      if (!Array.isArray(m.fila) || !Array.isArray(m.placar)) return;
-      E = m; visto = Date.now(); desenha();
-    };
-    setInterval(function () { if (Date.now() - visto > 20000) { visto = 0; desenha(); } }, 5000);
+    masc.mover($("mVez")).estado("cantando");
+    CG.identidade(CG.pega("eu")).then(function (i) {
+      eu = i; pid = i.pid; CG.guarda("eu", i.salvar);
+      $("minhaBola").appendChild(CG.bola(nome, pid));
+      rede = CG.canal({ segredo: segredo, eu: eu, ouvir: "estado", falar: "pedido", so: tvPid, receber: recebe,
+        mudou: function (l) { if (l) manda("oi"); else { visto = 0; desenha(); } } });
+    });
+    setInterval(function () { if (visto && Date.now() - visto > 20000) { visto = 0; desenha(); } }, 4000);
     document.addEventListener("visibilitychange", function () { if (!document.hidden) { manda("oi"); if (mic) tela(); } });
+    desenha();
+  }
+  function recebe(m) {
+    if (!Array.isArray(m.fila) || !Array.isArray(m.placar)) return;
+    E = m; visto = Date.now();
+    if (pedido) { // só confirma quando a música aparece mesmo na fila da TV
+      var i = E.fila.findIndex(function (x) { return x.vid === pedido.vid && x.pid === pid; });
+      if (i >= 0 || (E.atual && E.atual.vid === pedido.vid && E.atual.pid === pid)) {
+        clearTimeout(pedido.t); lembra(pedido.vid, pedido.titulo); pedido = null;
+        aviso(i < 0 ? "É agora! Prepara a voz!" : i === 0 ? "Entrou na fila! Você é o próximo." : "Entrou na fila! Você é o " + (i + 1) + "º.");
+        troca("fila");
+      }
+    }
     desenha();
   }
 
   /* ---- Escolher música ---- */
   function poeNaFila(vid, titulo) {
     if (!E || !visto) return aviso("Sem ligação com a TV. Espere um instante.");
-    var meus = E.fila.filter(function (x) { return x.uid === uid; }).length;
-    if (meus >= E.max) return aviso("Você já tem " + E.max + " na fila. Cante uma antes!");
-    manda("add", { vid: vid, titulo: titulo }); aviso("Entrou na fila!"); troca("fila");
+    if (pedido) return;
+    var igual = E.fila.concat(E.atual || []).filter(function (x) { return x.vid === vid; })[0];
+    if (igual) return aviso(igual.pid === pid ? "Essa você já escolheu." : "Essa já está na fila, escolhida por " + igual.nome + ".");
+    if (E.fila.filter(function (x) { return x.pid === pid; }).length >= E.max) return aviso("Você já tem " + E.max + " na fila. Cante uma antes!");
+    manda("add", { vid: vid, titulo: titulo }); aviso("Mandando para a TV…");
+    pedido = { vid: vid, titulo: titulo, t: setTimeout(function () { pedido = null; aviso("A TV não confirmou. Tente de novo."); }, 7000) };
+  }
+  function lembra(vid, titulo) {
+    var h = (CG.pega("minhas") || []).filter(function (x) { return x.vid !== vid; });
+    h.unshift({ vid: vid, t: titulo || "Música do YouTube" }); CG.guarda("minhas", h.slice(0, 8)); minhas();
+  }
+  function minhas() {
+    var h = CG.pega("minhas") || [], c = $("minhas"); c.textContent = "";
+    $("blocoMinhas").hidden = !h.length;
+    h.forEach(function (x) { c.appendChild(el("button", { type: "button", texto: x.t, clique: function () { poeNaFila(x.vid, x.t); } })); });
   }
   function busca(q) {
     q = CG.limpa(q, 80); if (!q) return;
@@ -85,37 +111,105 @@
   }
 
   /* ---- Microfone: só escuta para dar nota. O áudio não sai do celular. ---- */
-  function ligaMic() {
-    if (!navigator.mediaDevices) return aviso("Este navegador não libera o microfone.");
-    var item = E.atual.id, AC = window.AudioContext || window.webkitAudioContext, ctx = new AC();
-    navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } }).then(function (fluxo) {
-      if (!E.atual || E.atual.id !== item) { fluxo.getTracks().forEach(function (t) { t.stop(); }); ctx.close(); return; }
-      ctx.resume();
-      var an = ctx.createAnalyser(); an.fftSize = 2048;
-      ctx.createMediaStreamSource(fluxo).connect(an);
-      var buf = new Float32Array(2048), juiz = new NOTA.Juiz(), n = 0;
-      mic = { item: item, fluxo: fluxo, ctx: ctx, nota: 0 };
+  var mic = null, teste = null, liberado = false, abrindo = false, cal = CG.pega("mic");
+  function abreMic() {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return Promise.reject(new Error("sem"));
+    var AC = window.AudioContext || window.webkitAudioContext, ctx = new AC();
+    ctx.resume();
+    return navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } }).then(function (fluxo) {
+      var an = ctx.createAnalyser(), grave = ctx.createBiquadFilter(), agudo = ctx.createBiquadFilter();
+      an.fftSize = 2048;
+      grave.type = "highpass"; grave.frequency.value = 85; // tira ronco de caixa e ventilador
+      agudo.type = "lowpass"; agudo.frequency.value = 2200; // tira chiado; a voz continua inteira para a medição
+      ctx.createMediaStreamSource(fluxo).connect(grave); grave.connect(agudo); agudo.connect(an);
+      return Promise.resolve(ctx.resume()).catch(function () {}).then(function () {
+        liberado = true;
+        var buf = new Float32Array(2048), antes = performance.now();
+        return {
+          ler: function () { var a = performance.now(), dt = (a - antes) / 1000; antes = a; an.getFloatTimeDomainData(buf); return { t: NOTA.tom(buf, ctx.sampleRate), dt: dt }; },
+          vivo: function () { return ctx.state === "running"; },
+          fecha: function () { fluxo.getTracks().forEach(function (t) { t.stop(); }); ctx.close(); }
+        };
+      });
+    }).catch(function (e) { ctx.close(); throw e; });
+  }
+  function reclamaMic(e) {
+    aviso(e && e.message === "sem" ? "Este navegador não libera o microfone." : e && e.name === "NotFoundError" ? "Não achei um microfone neste aparelho." : "Microfone bloqueado. Libere nas permissões do navegador.");
+  }
+  function nivelDe(t) { return Math.max(0, Math.min(1, (NOTA.db(t.volume) + 55) / 45)); }
+
+  function ligaMic(sozinho) {
+    if (mic || abrindo || !E || !E.atual) return;
+    var item = E.atual.id; abrindo = true;
+    fechaTeste();
+    abreMic().then(function (m) {
+      abrindo = false;
+      if (!E.atual || E.atual.id !== item || E.fase === "nota") return m.fecha();
+      if (!m.vivo()) { m.fecha(); if (!sozinho) aviso("O microfone não respondeu. Toque de novo."); return; }
+      var juiz = new NOTA.Juiz(cal || {}), n = 0;
+      mic = { item: item, m: m, juiz: juiz };
       mic.t = setInterval(function () {
+        var x = m.ler();
+        $("nivel").style.transform = "scaleX(" + nivelDe(x.t) + ")";
         if (E.pausado || E.fase !== "tocando") return;
-        an.getFloatTimeDomainData(buf);
-        var t = NOTA.tom(buf, ctx.sampleRate); juiz.ouvir(t);
-        var nivel = Math.min(1, Math.sqrt(t.volume) * 2);
-        $("nivel").style.transform = "scaleX(" + nivel + ")";
-        if (++n % 10 === 0) { mic.nota = juiz.nota(); $("minhaNota").textContent = mic.nota; manda("voz", { item: item, nota: mic.nota, nivel: nivel }, true); }
+        juiz.ouvir(x.t, x.dt); var p = juiz.parcial(x.dt);
+        document.body.classList.toggle("ouvindo", juiz.ativa);
+        if (++n % 10) return;
+        $("minhaNota").textContent = juiz.ouviu() ? p : "…";
+        var nivel = juiz.ativa ? nivelDe(x.t) : 0;
+        masc.intensidade(nivel);
+        manda("voz", { item: item, nota: p, fim: juiz.nota(), ouviu: juiz.ouviu(), nivel: Math.round(nivel * 100) / 100 }, true);
       }, 60);
       tela(); desenha();
-    }).catch(function () { ctx.close(); aviso("Microfone bloqueado. Libere nas permissões do navegador."); });
+    }).catch(function (e) { abrindo = false; if (!sozinho) reclamaMic(e); });
   }
   function desligaMic() {
     if (!mic) return;
-    clearInterval(mic.t); mic.fluxo.getTracks().forEach(function (t) { t.stop(); }); mic.ctx.close(); mic = null;
+    clearInterval(mic.t); mic.m.fecha(); mic = null; document.body.classList.remove("ouvindo");
     if (tela.trava) { tela.trava.release(); tela.trava = null; }
   }
   function tela() { if (navigator.wakeLock) navigator.wakeLock.request("screen").then(function (w) { tela.trava = w; }).catch(function () {}); }
 
+  /* Teste do microfone: um instante de silêncio, um pouco de voz e pronto. */
+  function abreTeste() {
+    if (teste || mic) return;
+    $("teste").hidden = false; $("bTesteOk").hidden = true; $("bDeNovo").hidden = true; $("testeMsg").textContent = "Permita o uso do microfone…";
+    marcaSens();
+    abreMic().then(function (m) {
+      if ($("teste").hidden) return m.fecha();
+      var fase = "silencio", quieto = [], voz = [], t0 = performance.now(), ouvidos = 0;
+      $("testeMsg").textContent = "Fique em silêncio um instante…";
+      teste = { m: m, reinicia: function () { fase = "silencio"; quieto = []; voz = []; ouvidos = 0; t0 = performance.now(); $("bDeNovo").hidden = true; $("bTesteOk").hidden = true; $("testeMsg").textContent = "Fique em silêncio um instante…"; } };
+      teste.t = setInterval(function () {
+        var x = m.ler().t, s = (performance.now() - t0) / 1000;
+        $("nivelTeste").style.transform = "scaleX(" + nivelDe(x) + ")";
+        if (fase === "silencio") {
+          if (s > 0.4) quieto.push(x);
+          if (s > 1.9) { fase = "voz"; t0 = performance.now(); $("testeMsg").textContent = "Agora cante “lá lá lá”, do jeito que vai cantar."; }
+        } else if (fase === "voz") {
+          voz.push(x); if (x.hz && x.clareza > 0.75) ouvidos++;
+          if (ouvidos > 35 || s > 8) {
+            fase = "pronto";
+            var r = NOTA.calibra(quieto, voz, (cal || {}).sens);
+            if (r.voz !== undefined) { cal = { voz: r.voz, ruido: r.ruido, sens: r.sens }; CG.guarda("mic", cal); }
+            $("testeMsg").textContent = r.ok ? "Ouvi você direitinho! Pode cantar." : r.motivo === "baixo" ? "Quase não ouvi. Chegue mais perto e tente de novo." : "Tem bastante barulho aí. Chegue o celular mais perto da boca.";
+            $("bTesteOk").hidden = !r.ok && r.motivo === "baixo"; $("bDeNovo").hidden = false; marcaSens();
+          }
+        }
+      }, 60);
+    }).catch(function (e) { reclamaMic(e); fechaTeste(); });
+  }
+  function fechaTeste() { $("teste").hidden = true; if (teste) { clearInterval(teste.t); teste.m.fecha(); teste = null; } desenha(); }
+  function marcaSens() {
+    var s = (cal || {}).sens || "normal";
+    [].forEach.call(document.querySelectorAll("[data-sens]"), function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-sens") === s ? "true" : "false"); });
+  }
+  [].forEach.call(document.querySelectorAll("[data-sens]"), function (b) {
+    b.addEventListener("click", function () { cal = cal || {}; cal.sens = b.getAttribute("data-sens"); CG.guarda("mic", cal); if (mic) mic.juiz.cal.sens = cal.sens; marcaSens(); });
+  });
+
   /* ---- Tela ---- */
   function troca(a) {
-    aba = a;
     ["cantar", "fila", "placar"].forEach(function (x) {
       $("p-" + x).hidden = x !== a; $("a-" + x).setAttribute("aria-current", x === a ? "page" : "false");
     });
@@ -128,31 +222,43 @@
     if (!E) return;
     $("festaNome").textContent = CG.limpa(E.festa, 32);
     // Quem leu o QR code primeiro escolhe o nome da festa.
-    var pergunta = E.dono === uid && (editaFesta || (!batizou && !E.festa));
-    $("fFesta").hidden = !pergunta; $("bNomeFesta").hidden = E.dono !== uid || pergunta;
-    var a = E.atual, minha = a && a.uid === uid && E.fase !== "nota", chefe = E.dono === uid;
+    var pergunta = E.dono === pid && (editaFesta || (!batizou && !E.festa));
+    $("fFesta").hidden = !pergunta; $("bNomeFesta").hidden = E.dono !== pid || pergunta;
+    var a = E.atual, minha = a && a.pid === pid && E.fase !== "nota", chefe = E.dono === pid, r = E.resultado;
     if (mic && (!a || a.id !== mic.item || E.fase === "nota")) desligaMic();
+    if (minha && vezDe !== a.id) { // chegou a vez: avisa e, se o microfone já foi testado, liga sozinho
+      vezDe = a.id; window.scrollTo(0, 0);
+      if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
+      if (liberado) ligaMic(true);
+    }
     $("vez").hidden = !minha;
     $("reage").hidden = !a || minha || E.fase === "chamada";
     $("agora").hidden = !a || minha;
-    if (a) { $("agoraTxt").textContent = a.nome + " canta " + a.titulo; $("vezTitulo").textContent = a.titulo; }
+    if (a) {
+      $("agoraTxt").textContent = r && E.fase === "nota" ? (r.semVoz ? r.nome + " ficou sem nota" : r.nome + " tirou " + r.nota + (r.recorde ? ", recorde da noite!" : "")) :
+        (E.fase === "chamada" ? "Já vai: " : "") + a.nome + " canta " + a.titulo;
+      $("vezTitulo").textContent = a.titulo;
+    }
+    var i = E.fila.findIndex(function (x) { return x.pid === pid; }), antes = i + (a ? 1 : 0);
+    $("posicao").hidden = i < 0 || minha;
+    $("posicaoTxt").textContent = i === 0 ? "Você é o próximo a cantar!" : "Sua vez: daqui a " + antes + " músicas.";
+    $("bTestar").hidden = !!(cal && cal.voz !== undefined);
     $("vezMsg").textContent = E.fase === "chamada" ? "Prepara! Já vai começar." : (E.pausado ? "Música pausada." : "Solta a voz!");
     $("bMic").hidden = !!mic; $("micLigado").hidden = !mic;
-    if (!mic) $("minhaNota").textContent = "0";
-    var pode = a && (minha || chefe) && E.fase !== "nota";
-    $("comandos").hidden = !pode;
+    if (!mic) $("minhaNota").textContent = "…";
+    $("comandos").hidden = !(a && (minha || chefe) && E.fase !== "nota");
     $("bPausa").textContent = E.pausado ? "Tocar" : "Pausar"; $("bPausa").disabled = E.fase !== "tocando";
     var f = $("lista"); f.textContent = "";
-    E.fila.forEach(function (x, i) {
-      f.appendChild(el("li", {}, [el("b", { texto: String(i + 1) }),
-        el("span", {}, [el("strong", { texto: x.titulo }), el("small", { texto: x.uid === uid ? "Você" : x.nome })]),
-        (x.uid === uid || chefe) && el("button", { type: "button", "class": "tira", "aria-label": "Tirar " + x.titulo + " da fila", texto: "Tirar", clique: function () { manda("tira", { item: x.id }); } })]));
+    E.fila.forEach(function (x, k) {
+      f.appendChild(el("li", { "class": x.pid === pid ? "meu" : null }, [el("b", { texto: String(k + 1) }), CG.bola(x.nome, x.pid),
+        el("span", {}, [el("strong", { texto: x.titulo }), el("small", { texto: x.pid === pid ? "Você" : x.nome })]),
+        (x.pid === pid || chefe) && el("button", { type: "button", "class": "tira", "aria-label": "Tirar " + x.titulo + " da fila", texto: "Tirar", clique: function () { manda("tira", { item: x.id }); } })]));
     });
     $("filaVazia").hidden = !!E.fila.length;
     $("qtd").textContent = E.fila.length ? " (" + E.fila.length + ")" : "";
     var p = $("ranking"); p.textContent = "";
     E.placar.forEach(function (x) {
-      p.appendChild(el("li", {}, [el("b", { texto: x.nota }), el("span", {}, [el("strong", { texto: x.nome }), el("small", { texto: x.titulo + (x.chute ? " (no chute)" : "") })])]));
+      p.appendChild(el("li", { "class": x.pid === pid ? "meu" : null }, [el("b", { texto: x.nota }), CG.bola(x.nome, x.pid), el("span", {}, [el("strong", { texto: x.nome }), el("small", { texto: x.titulo + (x.chute ? " (no chute)" : "") })])]));
     });
     $("placarVazio").hidden = !!E.placar.length;
   }
@@ -162,7 +268,7 @@
   ["cantar", "fila", "placar"].forEach(function (x) { $("a-" + x).addEventListener("click", function () { troca(x); }); });
   $("fBusca").addEventListener("submit", function (ev) { ev.preventDefault(); $("q").blur(); busca($("q").value); });
   $("fLink").addEventListener("submit", function (ev) { ev.preventDefault(); porLink($("link").value); });
-  function fechaFesta() { batizou = true; editaFesta = false; CG.guarda("batizou", sala); $("qFesta").blur(); desenha(); }
+  function fechaFesta() { batizou = true; editaFesta = false; CG.guarda("batizou", segredo); $("qFesta").blur(); desenha(); }
   $("fFesta").addEventListener("submit", function (ev) {
     ev.preventDefault();
     var f = CG.limpa($("qFesta").value, 32);
@@ -171,15 +277,19 @@
   });
   $("bSemNome").addEventListener("click", fechaFesta);
   $("bNomeFesta").addEventListener("click", function () { editaFesta = true; $("qFesta").value = E.festa || ""; desenha(); window.scrollTo(0, 0); $("qFesta").focus(); });
-  $("bMic").addEventListener("click", ligaMic);
-  $("bPula").addEventListener("click", function () { manda("pula"); });
+  $("bMic").addEventListener("click", function () { ligaMic(false); });
+  $("bTestar").addEventListener("click", abreTeste); $("bTestarSempre").addEventListener("click", abreTeste);
+  $("bFechaTeste").addEventListener("click", fechaTeste); $("bTesteOk").addEventListener("click", fechaTeste);
+  $("bDeNovo").addEventListener("click", function () { if (teste) teste.reinicia(); });
+  $("bPula").addEventListener("click", function () { if (E.atual) manda("pula", { item: E.atual.id }); });
   $("bPausa").addEventListener("click", function () { manda("pausa"); });
   $("fNome").addEventListener("submit", function (ev) {
     ev.preventDefault(); nome = CG.limpa($("nome").value, 20); if (!nome) return; CG.guarda("nome", nome); entra();
   });
   window.addEventListener("hashchange", function () { location.reload(); });
-  if (!/^[a-z0-9]{10}$/.test(sala) || !CONFIG.servidores[servidor]) { $("fNome").hidden = true; $("semSala").hidden = false; }
+  if (!CG.seguro || !/^[a-z0-9]{20}$/.test(segredo) || !/^[\w-]{16}$/.test(tvPid)) { $("fNome").hidden = true; $("semSala").hidden = false; }
   $("nome").value = nome;
-  FESTA.mascote($("mEntrada"), "parado"); FESTA.mascote($("mVez"), "cantando");
+  masc.mover($("mEntrada")).estado("esperando");
   $("fLink").hidden = !!CONFIG.chaveYoutube;
+  minhas(); marcaSens();
 })();

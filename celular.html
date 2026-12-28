@@ -6,13 +6,14 @@
 <meta name="theme-color" content="#1b2fa8">
 <title>Canta Galera · Celular</title>
 <link rel="icon" href="icone.svg">
-<link rel="stylesheet" href="base.css">
-<link rel="stylesheet" href="celular.css">
+<link rel="stylesheet" href="base.css?v=2">
+<link rel="stylesheet" href="mascote.css?v=2">
+<link rel="stylesheet" href="celular.css?v=2">
 </head>
 <body>
 <main id="entrada">
   <h1>Canta<br>Galera</h1>
-  <img class="mascote" id="mEntrada" alt="">
+  <div class="mascote" id="mEntrada"></div>
   <form id="fNome">
     <label for="nome">Como te chamam na festa?</label>
     <input id="nome" maxlength="20" autocomplete="nickname" required>
@@ -23,15 +24,26 @@
 </main>
 
 <div id="app" hidden>
-  <header><b><span id="meuNome"></span><small id="festaNome"></small></b><span id="ligacao" role="status">Procurando a TV…</span></header>
+  <header><i id="minhaBola"></i><b><span id="meuNome"></span><small id="festaNome"></small></b><span id="ligacao" role="status">Procurando a TV…</span></header>
 
   <form id="fFesta" hidden>
     <label for="qFesta">Você chegou primeiro! Qual é o nome da festa?</label>
     <input id="qFesta" maxlength="32" placeholder="Aniversário do Gui" autocomplete="off" enterkeyhint="done">
     <div class="dupla"><button class="botao">Mostrar na TV</button><button id="bSemNome" type="button">Agora não</button></div>
   </form>
+  <section id="teste" hidden>
+    <h2>Teste do microfone</h2>
+    <p id="testeMsg" role="status"></p>
+    <div class="barra"><i id="nivelTeste"></i></div>
+    <p class="rot">Sensibilidade</p>
+    <div class="sens"><button type="button" data-sens="baixa">Baixa</button><button type="button" data-sens="normal">Normal</button><button type="button" data-sens="alta">Alta</button></div>
+    <p class="dica">Lugar barulhento, use Baixa. Voz fraca ou celular longe, use Alta.</p>
+    <button id="bTesteOk" class="botao" type="button">Pronto</button>
+    <div class="dupla"><button id="bDeNovo" type="button">Testar de novo</button><button id="bFechaTeste" type="button">Fechar</button></div>
+  </section>
+  <div id="posicao" hidden><b id="posicaoTxt"></b><button id="bTestar" type="button">Testar meu microfone</button></div>
   <section id="vez" hidden>
-    <img class="mascote" id="mVez" alt="">
+    <div class="mascote" id="mVez"></div>
     <h1>É a sua vez!</h1>
     <p id="vezTitulo"></p>
     <p id="vezMsg"></p>
@@ -40,6 +52,8 @@
       <div class="placa"><b id="minhaNota">0</b><span>nota até agora</span></div>
       <div class="barra"><i id="nivel"></i></div>
       <p>Cante perto do celular e longe da caixa de som. Deixe esta tela aberta.</p>
+      <div class="sens"><button type="button" data-sens="baixa">Baixa</button><button type="button" data-sens="normal">Normal</button><button type="button" data-sens="alta">Alta</button></div>
+      <p class="rot">Sensibilidade do microfone</p>
     </div>
   </section>
   <p id="agora" hidden><span id="agoraTxt"></span></p>
@@ -49,7 +63,8 @@
   <section id="p-cantar">
     <h2>Escolha sua música</h2>
     <form id="fBusca" class="campo"><input id="q" type="search" enterkeyhint="search" placeholder="Música ou cantor" aria-label="Música ou cantor"><button>Buscar</button></form>
-    <div id="ideias"></div>
+    <div id="ideias" class="fichas"></div>
+    <div id="blocoMinhas" hidden><h3>Você já cantou</h3><div id="minhas" class="fichas"></div></div>
     <div id="resultados" aria-live="polite"></div>
     <form id="fLink"><label for="link">Já tem o link do YouTube?</label>
       <div class="campo"><input id="link" inputmode="url" autocomplete="off" placeholder="Cole aqui"><button>Pôr na fila</button></div></form>
@@ -57,16 +72,17 @@
   <section id="p-fila" hidden><h2>Fila</h2><ol id="lista" class="itens"></ol><p id="filaVazia" class="dica">Ninguém na fila. A próxima pode ser sua.</p></section>
   <section id="p-placar" hidden><h2>Melhores da noite</h2><ol id="ranking" class="itens"></ol><p id="placarVazio" class="dica">As notas aparecem aqui depois da primeira música.</p></section>
 
-  <button id="bNomeFesta" type="button" hidden>Mudar o nome da festa</button>
+  <button id="bTestarSempre" class="solto" type="button">Testar o microfone</button>
+  <button id="bNomeFesta" class="solto" type="button" hidden>Mudar o nome da festa</button>
   <p class="autor">Criado por Guilherme Medeiros</p>
   <nav><button id="a-cantar" aria-current="page">Cantar</button><button id="a-fila">Fila<span id="qtd"></span></button><button id="a-placar">Placar</button></nav>
 </div>
 <p id="aviso" role="status" hidden></p>
-<script src="config.js"></script>
-<script src="lib/mqtt.js"></script>
-<script src="js/comum.js"></script>
-<script src="js/nota.js"></script>
-<script src="js/festa.js"></script>
-<script src="js/celular.js"></script>
+<script src="config.js?v=2"></script>
+<script src="lib/mqtt.js?v=2"></script>
+<script src="js/comum.js?v=2"></script>
+<script src="js/nota.js?v=2"></script>
+<script src="js/mascote.js?v=2"></script>
+<script src="js/celular.js?v=2"></script>
 </body>
 </html>

@@ -8,6 +8,10 @@ window.CONFIG = {
   // parado.png, cantando.png, festa.png e triste.png (fundo transparente).
   mascotePNG: true,
 
+  // Poses extras já enviadas para a pasta mascote, com estes nomes de arquivo:
+  // trofeu, aprovando, apontando, coracao, rindo. Exemplo: ["trofeu", "rindo"]
+  posesExtras: [],
+
   // Sons da contagem, do suspense e das palmas na TV.
   sons: true,
 
@@ -17,7 +21,8 @@ window.CONFIG = {
   // Máximo de músicas que cada pessoa pode ter esperando na fila.
   maxPorPessoa: 3,
 
-  // Servidores públicos gratuitos que ligam o celular à TV. A TV usa o primeiro que responder.
+  // Servidores públicos gratuitos que ligam o celular à TV. A TV usa todos ao mesmo tempo:
+  // se um cair, os celulares passam para o outro.
   servidores: [
     "wss://broker.emqx.io:8084/mqtt",
     "wss://broker.hivemq.com:8884/mqtt"

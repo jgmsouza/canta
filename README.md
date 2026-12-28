@@ -6,10 +6,10 @@ Criado por Guilherme Medeiros.
 
 ## Publicar no GitHub Pages
 
-1. Crie um repositório **público** chamado `canta-galera`.
+1. Crie um repositório **público** chamado `canta`.
 2. Clique em **Add file > Upload files** e arraste **o conteúdo** desta pasta (com `index.html` na raiz). Clique em **Commit changes**.
 3. Vá em **Settings > Pages**. Em **Source**, escolha **Deploy from a branch**, depois **main** e **/ (root)**, e salve.
-4. Em alguns minutos, abra `https://SEU-USUARIO.github.io/canta-galera/` na TV ou no notebook ligado nela.
+4. Em alguns minutos, abra `https://SEU-USUARIO.github.io/canta/` na TV ou no notebook ligado nela.
 
 ## Ligar a busca de músicas (opcional, grátis)
 
@@ -35,16 +35,34 @@ A cota gratuita tem limite diário de buscas. Quando acaba, o app volta para o m
 
 Cada **Começar uma festa** abre uma sala separada, com QR code próprio. Várias casas podem usar ao mesmo tempo. O limite diário de buscas é dividido entre todas.
 
-## Trocar o mascote
+## Mascote
 
-Troque na pasta `mascote` os arquivos `parado.png`, `cantando.png`, `festa.png` e `triste.png` por outros com o mesmo nome e fundo transparente.
+Um único componente (`js/mascote.js`, `MascotController`) mostra quatro estados: esperando, cantando, comemorando e triste.
+
+- Os desenhos ficam em `mascote`: `parado.png`, `cantando.png`, `festa.png` e `triste.png`, com fundo transparente.
+- Os arquivos `-cauda.png` são a cauda separada, para ela abanar. Se trocar um desenho, apague a cauda dele.
+- Poses extras (`trofeu`, `aprovando`, `apontando`, `coracao`, `rindo`): envie o PNG para a pasta e escreva o nome em `posesExtras`, no `config.js`.
+
+## Como a nota é calculada
+
+Participação 35%, afinação 30%, estabilidade 15%, clareza 10% e regularidade 10%. Só contam os momentos em que o celular ouviu voz: silêncio, respiração e trecho instrumental não tiram ponto, e volume não dá ponto. Com menos de 3 segundos de voz, a pessoa fica sem nota, em vez de nota baixa.
+
+O app **não conhece a melodia** de cada música. A afinação mede se as notas cantadas combinam entre si. Para testar o cálculo: `node testes/nota.test.js`.
+
+## Segurança
+
+- Tudo que passa pelos servidores públicos vai cifrado. O segredo da sala só existe no QR code.
+- Cada celular assina os próprios pedidos, e a TV confere assinatura, permissão, limites e repetição antes de aceitar.
+- O QR code leva a identidade da TV, então ninguém se passa por ela.
+- **Limite:** não há servidor próprio. Quem lê o QR code entra na festa, e a nota é calculada no celular de quem canta. Também não dá para garantir que os servidores públicos estejam sempre no ar.
+- A chave do YouTube fica visível no site. Mantenha a restrição de site e de API no Google Cloud.
 
 ## Bom saber
 
-- **A nota é aproximada.** O app não conhece a melodia: mede se a pessoa cantou, segurou as notas e variou o tom. Sem o microfone, a nota é sorteada e aparece como "no chute".
 - **O celular não amplifica a voz.** Para isso, use um microfone com caixa de som.
-- **O áudio não sai do celular.** Só a nota e o volume vão para a TV.
-- **Nomes, músicas e reações passam por um servidor público gratuito** (EMQX ou HiveMQ), sem senha. A sala tem um código aleatório, mas use só apelidos. Esses servidores não têm garantia de funcionamento.
+- **O áudio não sai do celular.** Só a nota e o nível da voz vão para a TV.
+- **Modo leve:** o botão na abertura desliga as animações para TV ou stick lento.
+- Se a TV recarregar, clique em **Continuar a festa**: fila, placar e celulares voltam.
 - Alguns vídeos não tocam fora do YouTube. O app avisa e passa para o próximo.
 - Aberto com dois cliques no arquivo, o app não funciona direito. Use o endereço do GitHub Pages.
 

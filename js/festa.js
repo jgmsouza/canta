@@ -1,14 +1,7 @@
-/* Clima de festa: mascote, sons e confete. Tudo é gerado aqui, sem arquivos de som. */
+/* Clima de festa: sons e confete. Tudo é gerado aqui, sem arquivos de som. */
 (function () {
   "use strict";
   var ac = null;
-  // Usa mascote/NOME.png se você colocar um; senão, o desenho que já vem no app.
-  function mascote(img, pose) {
-    if (img.getAttribute("data-pose") === pose) return;
-    img.setAttribute("data-pose", pose);
-    img.onerror = function () { img.onerror = null; img.src = "mascote/" + pose + ".svg"; };
-    img.src = CONFIG.mascotePNG ? "mascote/" + pose + ".png" : "mascote/" + pose + ".svg";
-  }
   function acorda() {
     if (CONFIG.sons === false) return;
     try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); ac.resume(); } catch (e) {}
@@ -43,11 +36,11 @@
   function palmas(s) { for (var t = 0; t < s; t += 0.022 + Math.random() * 0.02) chiado(t, 0.05, 900 + Math.random() * 1400, 0.35 * (1 - t / s) + 0.05); }
 
   function confete(ms) {
-    if (window.matchMedia && matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+    if (document.body.classList.contains("leve") || window.matchMedia && matchMedia("(prefers-reduced-motion:reduce)").matches) return;
     var c = document.createElement("canvas"), x = c.getContext("2d"), W = c.width = innerWidth, H = c.height = innerHeight;
     var cores = ["#ffc71f", "#ff5a3c", "#fff", "#35d08a", "#ff7ab8"], p = [], fim = Date.now() + ms, antes = Date.now();
-    c.className = "confete"; document.body.appendChild(c);
-    for (var i = 0; i < 130; i++) p.push({ x: Math.random() * W, y: -Math.random() * H, v: H * (0.25 + Math.random() * 0.3), g: Math.random() * 6, l: W * 0.006 + Math.random() * W * 0.007, c: cores[i % 5] });
+    W = c.width = Math.min(W, 1280); H = c.height = Math.round(W * innerHeight / innerWidth); c.className = "confete"; document.body.appendChild(c);
+    for (var i = 0; i < 90; i++) p.push({ x: Math.random() * W, y: -Math.random() * H, v: H * (0.25 + Math.random() * 0.3), g: Math.random() * 6, l: W * 0.006 + Math.random() * W * 0.007, c: cores[i % 5] });
     (function anda() {
       var agora = Date.now(), dt = Math.min(0.05, (agora - antes) / 1000); antes = agora;
       if (agora > fim) return c.remove();
@@ -60,5 +53,5 @@
     })();
   }
   function varal(alvo, n) { for (var i = 0; i < n; i++) alvo.appendChild(document.createElement("i")); }
-  window.FESTA = { mascote: mascote, acorda: acorda, som: som, confete: confete, varal: varal };
+  window.FESTA = { acorda: acorda, som: som, confete: confete, varal: varal };
 })();
