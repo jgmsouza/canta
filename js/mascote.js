@@ -27,7 +27,7 @@
       p.appendChild(img);
       if (e === "cantando") p.appendChild(el("div", { "class": "masc-ondas" }, [el("i"), el("i"), el("i")]));
       if (e === "triste") p.appendChild(el("i", { "class": "masc-lagrima" }));
-      if (e === "comemorando") p.appendChild(el("div", { "class": "masc-estrelas" }, [1, 2, 3, 4, 5, 6].map(function () { return el("i", { texto: "★" }); })));
+      if (e === "comemorando" || e === "trofeu") p.appendChild(el("div", { "class": "masc-estrelas" }, [1, 2, 3, 4, 5, 6].map(function () { return el("i", { texto: "★" }); })));
       self.poses[e] = p; self.corpo.appendChild(p);
     });
     this.estado("esperando");
