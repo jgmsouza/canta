@@ -72,7 +72,7 @@
      todos: a TV fica nos dois servidores ao mesmo tempo; o celular usa um e troca se ele falhar.
      so: aceita apenas mensagens assinadas por este pid. */
   function canal(o) {
-    var chave = null, topico = "", clientes = [], vez = Math.floor(Math.random() * CONFIG.servidores.length), fila = Promise.resolve(), espera = 0;
+    var chave = null, topico = "", clientes = [], vez = 0, fila = Promise.resolve(), espera = 0;
     var chaves = {}, qtdChaves = 0, ultimo = 0, vistos = o.vistos || {}, ouviu = 0, fechado = false, estava = null;
 
     function ligado() { return clientes.some(function (c) { return c.connected; }); }

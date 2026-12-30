@@ -26,6 +26,6 @@ window.CONFIG = {
   // se um cair, os celulares passam para o outro.
   servidores: [
     "wss://broker.emqx.io:8084/mqtt",
-    "wss://broker.hivemq.com:8884/mqtt"
+    "wss://broker-cn.emqx.io:8084/mqtt"
   ]
 };
