@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="author" content="Guilherme Medeiros">
+<meta name="description" content="Karaokê de festa no navegador: a TV toca a música, a galera escolhe pelo celular com QR code e o caramelo dá a nota. Grátis e sem instalar nada.">
+<meta property="og:title" content="Canta Galera: karaokê de festa na sua TV">
+<meta property="og:description" content="A TV toca, a galera escolhe pelo celular e o caramelo dá a nota. Grátis e sem instalar nada.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://jgmsouza.github.io/canta/">
+<meta property="og:image" content="https://jgmsouza.github.io/canta/imagens/capa.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex">
+<title>Teste · Canta Galera</title>
+<link rel="icon" href="../icone.svg">
+<link rel="stylesheet" href="base.css?v=f2">
+<link rel="stylesheet" href="mascote.css?v=f2">
+<link rel="stylesheet" href="tv.css?v=f2">
+</head>
+<body data-fase="espera">
+<main id="inicio">
+  <div class="varal" id="varal1" aria-hidden="true"></div>
+  <h1>Canta<br>Galera</h1>
+  <div class="mascote" id="mInicio"></div>
+  <div class="abrir">
+    <p>Karaokê em casa: a música toca aqui e a turma escolhe pelo celular.</p>
+    <button id="bContinua" class="botao" type="button" hidden>Continuar a festa</button>
+    <button id="bNova" class="botao" type="button">Começar uma festa</button>
+    <p id="soSite" hidden>Aberto direto do arquivo, o YouTube e o QR code não funcionam. Publique no GitHub Pages.</p>
+    <button id="bLeve" type="button" aria-pressed="false">Modo leve: desligado</button>
+    <p class="nota-rodape">Abra esta página na TV ou no notebook ligado nela.</p>
+  </div>
+  <p class="autor">Versão de teste com fotos</p>
+</main>
+
+<div id="palco" class="fora">
+  <section id="espera">
+    <div class="varal" id="varal2" aria-hidden="true"></div>
+    <div class="convite">
+      <div class="qr" id="qrGrande"><p>Ligando…</p></div>
+      <p>Aponte a câmera do celular</p>
+    </div>
+    <div class="painel">
+      <p id="festaNome" hidden></p>
+      <h1>Quem canta agora?</h1>
+      <h2>Na fila</h2>
+      <ol id="filaEspera" class="linhas"></ol>
+      <div id="blocoPlacar" hidden><h2>Melhores da noite</h2><ol id="placar" class="linhas"></ol></div>
+      <p id="convFoto" hidden></p>
+    </div>
+    <div id="mural" hidden><h1>Quem canta agora?</h1><div class="quadro" id="qMural"></div></div>
+    <div class="mascote" id="mEspera"></div>
+    <button class="cheia" type="button">Tela cheia</button>
+    <p class="autor">Criado por Guilherme Medeiros</p>
+  </section>
+
+  <section id="chamada">
+    <div class="mascote" id="mChama"></div>
+    <img id="chamaRosto" alt="" hidden>
+    <p>Pega o microfone,</p>
+    <h1 id="chamaNome"></h1>
+    <p id="chamaTitulo"></p>
+    <div id="contagem">8</div>
+  </section>
+
+  <section id="show">
+    <div class="tela"><div id="video"></div></div>
+    <aside>
+      <div class="qr" id="qrPequeno"></div>
+      <h2>A seguir</h2>
+      <ol id="filaLado" class="linhas"></ol>
+      <div class="mascote" id="mShow"></div>
+      <div id="ceu" aria-hidden="true"></div>
+    </aside>
+    <footer>
+      <div class="quemcanta"><strong id="tocaNome"></strong><span id="tocaTitulo"></span></div>
+      <div id="medidor" hidden><b id="vozNota">0</b><div class="barra"><i id="vozNivel"></i></div></div>
+      <p id="semVoz">Ligue o microfone no celular para valer nota</p>
+      <button class="cheia" type="button">Tela cheia</button><button id="bPausa" type="button">Pausar</button><button id="bPula" type="button">Pular música</button>
+    </footer>
+  </section>
+
+  <section id="nota">
+    <div class="mascote" id="mNota"></div>
+    <p id="notaNome"></p>
+    <div id="notaNum">0</div>
+    <h1 id="notaFrase"></h1>
+    <p id="notaTipo"></p>
+    <p id="notaProx" hidden></p>
+  </section>
+  <section id="clipe">
+    <div class="mascote" id="mClipe"></div>
+    <h1 id="clipeNome"></h1>
+    <div class="quadro" id="qClipe"></div>
+    <div id="podio" hidden>
+      <h1 id="podioNome"></h1>
+      <ol id="podioLista"></ol>
+      <p id="podioConta"></p>
+      <div class="acoes"><button id="bDeNovo" type="button">Ver as fotos de novo</button><button id="bVolta" type="button">Voltar para a festa</button><button id="bApaga" type="button">Acabar e apagar as fotos</button></div>
+    </div>
+    <button id="bPulaClipe" type="button">Pular fotos</button>
+  </section>
+  <p id="aviso" role="status" hidden></p>
+  <p id="semRede">Sem ligação com os celulares. Tentando de novo…</p>
+</div>
+<script src="../config.js?v=f2"></script>
+<script src="../lib/mqtt.js?v=f2"></script>
+<script src="../lib/qrcode.js?v=f2"></script>
+<script src="js/comum.js?v=f2"></script>
+<script src="js/mascote.js?v=f2"></script>
+<script src="js/festa.js?v=f2"></script>
+<script src="js/fotos.js?v=f2"></script>
+<script src="js/tv.js?v=f2"></script>
+</body>
+</html>

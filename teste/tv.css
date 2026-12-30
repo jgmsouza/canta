@@ -1,0 +1,183 @@
+html,body{height:100%;overflow:hidden}
+body{background:var(--azul);color:#fff;font-size:1.7vw}
+:focus-visible{outline-color:#fff}
+/* faixa de azulejo, como parede de boteco */
+#inicio:before,#espera:before{content:"";position:absolute;left:0;right:0;bottom:0;height:7vw;
+ background:var(--louca) conic-gradient(from 45deg at 50% 50%,var(--azul) 25%,transparent 0 50%,var(--azul) 0 75%,transparent 0) 0 0/7vw 7vw}
+#inicio{height:100%;display:flex;align-items:center;padding:0 7vw 7vw}
+#inicio h1{font-size:12.5vw;color:var(--gema);line-height:.9;flex:1}
+.abrir{width:30vw}
+.abrir p{margin-bottom:2vw}
+.abrir .botao{display:block;width:100%;font-size:2vw;padding:1.5vw 1vw;margin-bottom:1.2vw}
+#bContinua:not([hidden])+#bNova{background:none;color:#fff;box-shadow:inset 0 0 0 .25vw #fff}
+.nota-rodape{font-size:1.4vw;color:var(--risco)}
+#palco,#palco section{height:100%}
+#palco section{display:none}
+[data-fase=espera] #espera,[data-fase=chamada] #chamada,[data-fase=nota] #nota{display:flex!important}
+.qr{background:#fff;color:var(--noite);display:flex;align-items:center;justify-content:center}
+.qr svg{display:block;width:100%;height:auto}
+#espera{padding:4vw 5vw 9vw;align-items:center}
+.convite{width:32vw;text-align:center;margin-right:5vw;flex:none}
+.convite .qr{width:32vw;height:32vw;border:.7vw solid var(--gema)}
+.convite p{margin-top:1vw;font-weight:700}
+.convite .qr p{margin:0}
+.painel{flex:1;min-width:0;align-self:flex-start}
+.painel h1{font-size:4.6vw;color:var(--gema);margin-bottom:2vw}
+h2{font-size:1.7vw;margin:1.2vw 0 .4vw}
+.linhas li{display:flex;align-items:baseline;padding:.45vw 0;border-bottom:1px solid rgba(255,255,255,.25)}
+.linhas b{width:3vw;flex:none;color:var(--gema)}
+.linhas .tit{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.linhas .quem{margin-left:1vw;color:var(--risco);max-width:14vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#blocoPlacar .linhas li:nth-child(n+4){display:none}
+#chamada,#nota{flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:3vw}
+#chamada{background:var(--gema);color:var(--noite)}
+#chamada p{font-size:2.6vw;max-width:80vw}
+#chamada h1{font-size:9vw;margin:1vw 0;color:var(--azul)}
+#contagem{font:400 7vw/1 Bungee,sans-serif;margin-top:3vw;background:var(--azul);color:#fff;width:12vw;padding:1.6vw 0;border-radius:6px}
+/* o player fica montado desde o começo; só aparece quando toca */
+#palco #show{display:block;position:fixed;top:0;left:0;width:100%;visibility:hidden;background:var(--noite);z-index:-1}
+[data-fase=tocando] #show{visibility:visible!important;z-index:1!important}
+.tela{position:absolute;left:0;top:0;width:80vw;height:calc(100vh - 7.4vw);background:#000}
+.tela iframe{width:100%;height:100%;border:0;display:block}
+aside{position:absolute;right:0;top:0;width:20vw;height:calc(100vh - 7.4vw);padding:1.5vw;overflow:hidden;background:var(--azul)}
+aside .qr{width:13vw;margin:0 auto}
+aside .linhas li{display:block;font-size:1.35vw}
+aside .linhas b{display:none}
+aside .tit{display:block}
+aside .quem{display:block;margin:0!important}
+footer{position:absolute;left:0;right:0;bottom:0;height:7.4vw;display:flex;align-items:center;padding:0 1.5vw;background:var(--noite)}
+.quemcanta{flex:1;min-width:0}
+.quemcanta strong{display:block;font:400 2.4vw/1.1 Bungee,sans-serif;color:var(--gema)}
+.quemcanta span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#medidor{display:flex;align-items:center;margin:0 2vw}
+#medidor b{font:400 4vw/1 Bungee,sans-serif;width:10vw;text-align:right;margin-right:1vw}
+#medidor .barra{width:14vw;background:var(--azul);height:1.4vw}
+#semVoz{margin:0 2vw;font-size:1.4vw;color:var(--risco)}
+footer button{border:.15vw solid var(--risco);border-radius:6px;padding:.8vw 1.4vw;margin-left:.8vw}
+#ceu{position:absolute;left:0;right:0;bottom:0;height:100%;pointer-events:none}
+.voa{position:absolute;bottom:0;font-size:4vw;line-height:1;text-align:center;animation:voa 3.1s ease-out forwards}
+.voa small{display:block;font-size:1.1vw;font-weight:700;background:var(--noite);padding:.3vw .5vw;border-radius:3px}
+@keyframes voa{0%{transform:translateY(100%)}15%{transform:translateY(-3vw)}80%{opacity:1}100%{transform:translateY(-34vw);opacity:0}}
+#nota{background:var(--azul)}
+#notaNome{font:400 3.6vw/1 Bungee,sans-serif}
+#notaNum{font:400 24vw/1 Bungee,sans-serif;color:var(--gema)}
+#nota h1{font-size:4vw}
+#notaTipo{margin-top:1.4vw;color:var(--risco)}
+#aviso,#semRede{position:fixed;left:50%;transform:translateX(-50%);top:2vw;background:var(--tomate);color:#fff;font-weight:700;padding:1vw 2vw;z-index:5;border-radius:6px}
+#semRede{display:none;top:auto;bottom:8.5vw}
+[data-rede=nao] #semRede{display:block}
+/* quem abrir esta página no celular */
+@media (max-width:700px) and (orientation:portrait){
+ body{font-size:18px;overflow:auto}
+ #inicio{flex-direction:column;align-items:flex-start;justify-content:center;padding:24px 24px 80px}
+ #inicio h1{flex:none;font-size:18vw;margin-bottom:32px}.abrir{width:100%}.abrir p{margin-bottom:24px}
+ .abrir .botao{font-size:18px;padding:18px;margin-bottom:16px}.nota-rodape{font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){.voa{animation-timing-function:linear}}
+
+/* ---- Clima de festa ---- */
+#inicio,#espera,#nota{background:radial-gradient(ellipse at 50% 120%,#3a55e6 0,var(--azul) 55%,#14227e 100%);position:relative}
+#inicio>*,#espera>*{z-index:1}
+#inicio h1{font-size:9.6vw;flex:none;transform:rotate(-4deg);text-shadow:.35vw .35vw 0 var(--tomate),.7vw .7vw 0 var(--noite)}
+#inicio:before,#espera:before{height:5vw;background-size:5vw 5vw}
+#inicio{justify-content:space-between;padding:3vw 4vw 5vw}
+#mInicio{width:23vw;height:29vw;margin:0 1.6vw 0 0;font-size:1.6vw}
+.abrir{width:27vw}.abrir p{margin-bottom:1.2vw}
+.abrir label{display:block;font-size:1.4vw;margin-bottom:.4vw}
+.abrir input{width:100%;padding:.9vw 1vw;margin-bottom:1.2vw;border:0;border-radius:6px;color:var(--noite);background:#fff;font-size:1.6vw}
+.autor{position:absolute;right:2vw;bottom:1.3vw;background:var(--noite);color:#fff;font-size:1.3vw;font-weight:700;padding:.5vw 1vw;border-radius:4px}
+.varal{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;padding:0 1vw;border-top:.4vw solid var(--noite);z-index:2!important}
+.varal i{width:1.7vw;height:2.4vw;border-radius:40% 40% 50% 50%;background:#ffc71f;border-top:.7vw solid var(--noite);animation:pisca 1.6s steps(2,jump-none) infinite}
+.varal i:nth-child(4n+2){background:#ff5a3c;animation-delay:-.4s}.varal i:nth-child(4n+3){background:#35d08a;animation-delay:-.8s}.varal i:nth-child(4n){background:#ff7ab8;animation-delay:-1.2s}
+@keyframes pisca{from{opacity:1}to{opacity:.35}}
+#festaNome{font:400 2.6vw/1.1 Bungee,sans-serif;margin-bottom:.6vw}
+#espera{padding-top:4.5vw}
+#espera .painel h1{font-size:4vw}
+#espera .convite,#espera .convite .qr{width:28vw}#espera .convite .qr{height:28vw}#espera .convite{margin-right:3.5vw}
+#mEspera{width:17vw;height:24vw;flex:none;align-self:flex-end;margin-left:2vw;font-size:1.2vw}
+#chamada{position:relative;overflow:hidden}
+#chamada:before,#nota:before{content:"";position:absolute;left:50%;top:50%;width:160vw;height:160vw;margin:-80vw;background:repeating-conic-gradient(rgba(255,255,255,.22) 0 9deg,transparent 0 18deg);animation:gira 40s linear infinite}
+#nota:before{background:repeating-conic-gradient(rgba(255,255,255,.06) 0 9deg,transparent 0 18deg)}
+#chamada>*,#nota>*{position:relative}
+@keyframes gira{to{transform:rotate(1turn)}}
+#palco #chamada,#palco #nota{padding-left:32vw;overflow:hidden}
+#chamada .mascote,#nota .mascote{position:absolute;left:4vw;bottom:0;width:29vw;height:41vw;font-size:2vw}
+#chamada h1{font-size:7vw}#chamada p{max-width:60vw}
+#notaNum{font-size:21vw;text-shadow:.6vw .6vw 0 var(--tomate)}
+.suspense #notaNum{animation:treme .12s linear infinite}
+.suspense h1,.suspense #notaTipo{visibility:hidden}
+@keyframes treme{0%{transform:translate(.3vw,0)}50%{transform:translate(-.3vw,.3vw)}100%{transform:translate(0,-.3vw)}}
+.confete{position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:4}
+@media (max-width:700px) and (orientation:portrait){
+ #inicio{padding:48px 24px 72px;justify-content:center;min-height:100%;height:auto}#inicio h1{font-size:15vw;margin-bottom:16px}#mInicio{width:60vw;height:64vw;margin:0 auto 16px;font-size:12px}.abrir{width:100%}
+ .abrir label,.autor{font-size:14px}.abrir input{font-size:16px;padding:14px;margin-bottom:16px}.varal i{width:12px;height:18px;border-top-width:5px}.varal i:nth-child(2n){display:none}.autor{padding:6px 10px}
+}
+@media (prefers-reduced-motion:reduce){.varal i,#chamada:before,#nota:before,.suspense #notaNum{animation:none!important}}
+#espera .cheia{position:absolute;left:2vw;bottom:1vw;background:var(--noite);color:#fff;font-size:1.3vw;font-weight:700;padding:.6vw 1vw;border-radius:4px}
+
+/* ---- Versão 2 ---- */
+.bola{display:inline-flex;align-items:center;justify-content:center;flex:none;width:2.1vw;height:2.1vw;border-radius:50%;font:700 1.2vw/1 Barlow,sans-serif;color:var(--noite);margin-right:.8vw;align-self:center}
+.linhas .vazio{border:0;color:var(--risco)}
+aside .bola{display:none}
+#mShow{position:absolute;left:2vw;bottom:.4vw;width:16vw;height:18vw;font-size:1vw}
+#ceu{z-index:2}
+#bLeve{font-size:1.4vw;border:.15vw solid var(--risco);border-radius:6px;padding:.7vw 1.2vw;margin-bottom:1vw}
+#bLeve[aria-pressed=true]{background:#fff;color:var(--noite)}
+#vozNivel{transition:transform .5s ease-out}
+/* entradas curtas: quem canta e o resultado chegam em cena */
+[data-fase=chamada] #chamaNome{animation:chega .55s cubic-bezier(.2,1.4,.4,1) both}
+[data-fase=chamada] #chamaTitulo{animation:chega .55s cubic-bezier(.2,1.2,.4,1) .15s both}
+[data-fase=tocando] .quemcanta{animation:chega .5s ease-out both}
+[data-fase=espera] #filaEspera li:first-child{animation:chega .4s ease-out}
+@keyframes chega{from{transform:translateX(8vw);opacity:0}to{transform:none;opacity:1}}
+#notaProx{margin-top:2.2vw;background:var(--noite);padding:.7vw 1.4vw;border-radius:6px;font-weight:700;max-width:58vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.suspense #notaProx{visibility:hidden}
+.semvoz #notaNum{display:none}
+#nota.recorde h1{background:var(--gema);color:var(--noite);padding:.8vw 1.6vw;border-radius:6px;transform:rotate(-2deg)}
+#nota.recorde #notaNum{color:#fff}
+.leve .varal i,.leve #chamada:before,.leve #nota:before,.leve .suspense #notaNum,.leve #palco *{animation-name:none!important}
+.leve .voa{animation-name:voa!important}
+.leve #inicio,.leve #espera,.leve #nota{background:var(--azul)}
+.leve #chamada:before,.leve #nota:before{display:none}
+@media (max-width:700px) and (orientation:portrait){#bLeve{font-size:16px;padding:12px 16px;margin-bottom:16px}}
+#palco.fora{position:fixed;left:0;top:0;width:100%;visibility:hidden;pointer-events:none;z-index:-2}
+#palco.fora #espera{visibility:hidden}
+
+/* ---- Mural da Festa ---- */
+img.bola{object-fit:cover}
+#chamaRosto{width:15vw;height:15vw;border-radius:50%;object-fit:cover;border:.7vw solid #fff;margin-bottom:1.4vw;animation:m-entra .6s cubic-bezier(.2,1.6,.4,1) both}
+#chamaRosto:not([hidden])~#contagem{font-size:4.6vw;width:9vw;padding:1.1vw 0;margin-top:2vw}
+#convFoto{display:inline-block;margin-top:1.6vw;background:var(--gema);color:var(--noite);font-weight:700;padding:.5vw 1vw;border-radius:5px}
+.quadro{position:relative}
+.folha{position:absolute;left:50%;top:50%;background:#fff;color:var(--noite);padding:.9vw .9vw .7vw;opacity:0;visibility:hidden;transform:translate(-50%,-50%) scale(.96);transition:opacity .5s ease,transform .5s ease,visibility 0s .5s;box-shadow:0 1vw 2.4vw rgba(5,10,50,.45)}
+.folha img{display:block;width:auto;height:auto}
+.folha figcaption{font-weight:700;font-size:1.5vw;margin-top:.6vw;text-align:center}
+.folha.entra{opacity:1;visibility:visible;transition:opacity .5s ease,transform .8s cubic-bezier(.2,1.3,.4,1),visibility 0s;transform:translate(-50%,-50%) rotate(-1.6deg)}
+.folha.entra.e1{transform:translate(-50%,-50%) rotate(1.4deg)}.folha.entra.e2{transform:translate(-50%,-50%) rotate(-.6deg)}.folha.entra.e3{transform:translate(-50%,-50%) rotate(2deg)}
+#mural{flex:1;align-self:stretch;min-width:0;position:relative}
+#mural h1{font-size:2.6vw;color:var(--gema);position:absolute;left:0;top:0;z-index:2}
+#qMural{position:absolute;left:0;right:0;top:4vw;bottom:0}
+#qMural img{max-width:40vw;max-height:33vw}
+.com-mural .painel{display:none}
+#espera.com-mural #mEspera{width:11vw;height:15vw;margin-left:.5vw;font-size:.8vw}
+[data-fase=clipe] #clipe,[data-fase=fim] #clipe{display:block!important}
+#palco #clipe{position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 120%,#3a55e6 0,var(--azul) 55%,#14227e 100%)}
+#clipeNome{position:absolute;left:3vw;top:3vw;width:23vw;font-size:3.6vw;color:var(--gema);z-index:2;overflow-wrap:break-word}
+#mClipe{position:absolute;left:2.5vw;bottom:0;width:22vw;height:31vw;font-size:1.5vw}
+#qClipe{position:absolute;left:27vw;right:2vw;top:2vw;bottom:2vw}
+#qClipe img{max-width:64vw;max-height:calc(100vh - 11vw)}
+#podio{position:absolute;left:27vw;right:3vw;top:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;z-index:3}
+#podioNome{font-size:4vw;color:var(--gema)}
+#podioLista{display:flex;align-items:flex-end;justify-content:center;margin-top:2vw}
+#podioLista li{display:flex;flex-direction:column;align-items:center;width:17vw}
+#podioLista .bola{width:9vw;height:9vw;font-size:4vw;margin:0 0 .6vw;border:.5vw solid #fff}
+#podioLista strong{max-width:16vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#podioLista b{font:400 3.4vw/1.1 Bungee,sans-serif;color:var(--gema)}
+#podioLista span{display:flex;align-items:center;justify-content:center;width:100%;height:5vw;background:var(--louca);color:var(--azul);font:400 2.6vw/1 Bungee,sans-serif}
+#podioLista .p1{order:2}#podioLista .p2{order:1}#podioLista .p3{order:3}
+#podioLista .p1 .bola{width:12vw;height:12vw;border-color:var(--gema)}#podioLista .p1 span{height:9vw;background:var(--gema)}#podioLista .p2 span{height:6.6vw}
+#podioConta{margin-top:1.6vw}
+.acoes{display:flex;margin-top:2vw}
+.acoes button,#bPulaClipe{background:var(--noite);color:#fff;border-radius:6px;padding:.9vw 1.4vw;margin:0 .5vw;font-size:1.4vw;font-weight:700}
+#bPulaClipe{position:absolute;right:2vw;bottom:1.6vw;z-index:3;margin:0}
+.leve #palco #clipe{background:var(--azul)}.leve .folha{box-shadow:none;transition-duration:.25s}

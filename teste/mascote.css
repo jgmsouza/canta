@@ -1,0 +1,55 @@
+/* Mascote: só anima transform e opacity, que são leves para a TV. */
+.masc{position:relative;height:100%;width:100%;--voz:0}
+.masc-corpo{position:absolute;left:0;right:0;bottom:0;height:100%;transform-origin:50% 100%}
+.masc-pose{position:absolute;left:50%;bottom:0;height:100%;transform:translateX(-50%);opacity:0;visibility:hidden;transition:opacity .35s ease,visibility 0s .35s;pointer-events:none}
+.masc-img{display:block;height:100%;width:auto;max-width:none;position:relative}
+.masc-cauda{position:absolute;left:0;top:0;height:100%;width:auto;max-width:none}
+.p-esperando .masc-cauda{transform-origin:23% 72%}.p-cantando .masc-cauda{transform-origin:19.5% 71%}.p-comemorando .masc-cauda{transform-origin:27% 71%}
+[data-estado=esperando] .p-esperando,[data-estado=cantando] .p-cantando,[data-estado=comemorando] .p-comemorando,[data-estado=triste] .p-triste,[data-estado=trofeu] .p-trofeu,[data-estado=aprovando] .p-aprovando,[data-estado=apontando] .p-apontando,[data-estado=coracao] .p-coracao,[data-estado=rindo] .p-rindo,[data-estado=dj] .p-dj,[data-estado=surpreso] .p-surpreso,[data-estado=dormindo] .p-dormindo,[data-estado=apresentando] .p-apresentando,[data-estado=notadez] .p-notadez{opacity:1;visibility:visible;transition:opacity .35s ease,visibility 0s}
+.p-dormindo{height:78%}
+[data-estado=dormindo] .p-dormindo .masc-img{animation:m-dorme 4.2s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes m-dorme{0%,100%{transform:scale(1)}50%{transform:scale(1.008,1.022)}}
+[data-estado=aprovando] .masc-corpo,[data-estado=apontando] .masc-corpo,[data-estado=coracao] .masc-corpo,[data-estado=rindo] .masc-corpo,[data-estado=dj] .masc-corpo,[data-estado=apresentando] .masc-corpo{animation:m-canta 1.6s ease-in-out infinite alternate}
+/* esperando: respira, balança a cabeça de leve e abana a cauda */
+[data-estado=esperando] .masc-corpo{animation:m-olha 6s ease-in-out infinite}
+[data-estado=esperando] .p-esperando .masc-img,[data-estado=esperando] .p-esperando .masc-cauda{animation:m-respira 3.4s ease-in-out infinite}
+[data-estado=esperando] .p-esperando .masc-img{transform-origin:50% 100%}
+[data-estado=esperando] .p-esperando .masc-cauda{animation:m-cauda 1.3s ease-in-out infinite alternate}
+@keyframes m-respira{0%,100%{transform:scale(1)}50%{transform:scale(1.004,1.014)}}
+@keyframes m-olha{0%,100%{transform:skewX(0)}30%{transform:skewX(-1.6deg)}70%{transform:skewX(1.6deg)}}
+@keyframes m-cauda{from{transform:rotate(-3.5deg)}to{transform:rotate(4deg)}}
+/* cantando: balanço lateral; a voz de quem canta aumenta o corpo e as ondas */
+[data-estado=cantando] .masc-corpo{animation:m-canta 1.5s ease-in-out infinite alternate}
+[data-estado=cantando] .p-cantando{transform:translateX(-50%) scale(calc(1 + var(--voz)*.035));transform-origin:50% 100%;transition:opacity .35s ease,visibility 0s,transform .25s ease-out}
+[data-estado=cantando] .p-cantando .masc-cauda{animation:m-cauda .75s ease-in-out infinite alternate}
+@keyframes m-canta{from{transform:rotate(-2deg)}to{transform:rotate(2deg)}}
+.masc-ondas{position:absolute;left:3%;top:9%;width:20%;height:14%;opacity:calc(.25 + var(--voz)*.75);transition:opacity .25s}
+.masc-ondas i{position:absolute;right:0;bottom:0;border:.35em solid transparent;border-left-color:#fff;border-radius:50%;transform:rotate(38deg);opacity:0;font-size:.6em}
+.masc-ondas i:nth-child(1){width:40%;height:56%}.masc-ondas i:nth-child(2){width:70%;height:98%}.masc-ondas i:nth-child(3){width:100%;height:140%}
+[data-estado=cantando] .masc-ondas i{animation:m-onda 1.5s linear infinite}
+[data-estado=cantando] .masc-ondas i:nth-child(2){animation-delay:.25s}[data-estado=cantando] .masc-ondas i:nth-child(3){animation-delay:.5s}
+@keyframes m-onda{0%,70%,100%{opacity:0}20%,45%{opacity:1}}
+/* comemorando: entra com elástico, dá três pulos e fica abanando */
+[data-estado=comemorando] .masc-corpo,[data-estado=trofeu] .masc-corpo,[data-estado=notadez] .masc-corpo{animation:m-entra .8s cubic-bezier(.2,1.6,.4,1) both,m-pulo .75s cubic-bezier(.4,0,.5,1) .8s 3,m-canta 1.6s ease-in-out 3.1s infinite alternate}
+[data-estado=comemorando] .p-comemorando .masc-cauda{animation:m-cauda .4s ease-in-out infinite alternate}
+@keyframes m-entra{from{transform:scale(.6)}to{transform:scale(1)}}
+@keyframes m-pulo{0%,100%{transform:translateY(0) scale(1.02,.97)}45%{transform:translateY(-9%) scale(.99,1.02)}}
+.masc-estrelas i{position:absolute;color:#ffc71f;font-style:normal;font-size:2.2em;opacity:0;text-shadow:0 0 .1em #7a4b00}
+.masc-estrelas i:nth-child(1){left:-6%;top:22%}.masc-estrelas i:nth-child(2){left:98%;top:28%;animation-delay:.3s!important}.masc-estrelas i:nth-child(3){left:42%;top:-6%;animation-delay:.6s!important}
+.masc-estrelas i:nth-child(4){left:-2%;top:48%;animation-delay:.9s!important}.masc-estrelas i:nth-child(5){left:88%;top:52%;animation-delay:.5s!important}.masc-estrelas i:nth-child(6){left:72%;top:-2%;animation-delay:.15s!important}
+[data-estado=comemorando] .masc-estrelas i,[data-estado=trofeu] .masc-estrelas i,[data-estado=notadez] .masc-estrelas i{animation:m-estrela 1.5s ease-out 4 both}
+@keyframes m-estrela{0%{opacity:0;transform:scale(.2) rotate(-40deg)}35%{opacity:1;transform:scale(1.1) rotate(0)}100%{opacity:0;transform:scale(.8) rotate(30deg) translateY(-40%)}}
+[data-estado=surpreso] .masc-corpo{animation:m-entra .5s cubic-bezier(.2,1.6,.4,1) both,m-olha 2.2s ease-in-out .5s infinite}
+[data-estado=rindo] .masc-corpo{animation:m-ri .32s ease-in-out infinite alternate}
+@keyframes m-ri{from{transform:rotate(-1.2deg)}to{transform:rotate(1.2deg) translateY(-1.2%)}}
+/* triste: inclinado, balança a cabeça devagar e pinga uma lágrima */
+[data-estado=triste] .masc-corpo{animation:m-triste 3.6s ease-in-out infinite alternate}
+@keyframes m-triste{from{transform:rotate(2deg) skewX(-1deg)}to{transform:rotate(3.5deg) skewX(1.5deg)}}
+.masc-lagrima{position:absolute;left:37.5%;top:24%;width:.55em;height:.8em;background:#6cc8f2;border:.08em solid #2f7fa8;border-radius:50% 50% 50% 50%/62% 62% 40% 40%;opacity:0}
+[data-estado=triste] .masc-lagrima{animation:m-gota 3s ease-in infinite 1s}
+@keyframes m-gota{0%{opacity:0;transform:none}12%{opacity:1}55%{opacity:1;transform:translateY(5em)}62%,100%{opacity:0;transform:translateY(5.4em)}}
+.masc.pulo{animation:m-pulo .7s cubic-bezier(.4,0,.5,1)}
+/* modo leve e preferência do aparelho por menos movimento */
+.leve .masc-corpo,.leve .masc-img,.leve .masc-cauda,.leve .masc-ondas i,.leve .masc-lagrima,.leve .masc-estrelas i{animation:none!important}
+.leve .masc-ondas i{opacity:1}
+@media (prefers-reduced-motion:reduce){.masc,.masc *{animation:none!important;transition:none!important}.masc-ondas i{opacity:1}}
