@@ -109,3 +109,4 @@ img.bola{object-fit:cover}
 #naTela{display:flex;align-items:center;background:#fff3c9;margin:8px 0;padding:8px 12px;border-radius:6px}#naTela span{flex:1}#naTela button{color:#b3220f;font-weight:700}
 .linhaB{display:block;width:100%;text-align:left;padding:0 0;border-bottom:1px solid var(--risco);font-weight:700;color:var(--azul)}
 [data-certeza]{color:#b3220f}
+.tira:disabled{opacity:.55}

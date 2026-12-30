@@ -27,7 +27,8 @@
       vistos: v ? v.vistos || {} : {}, fase: "espera", atual: null, pausado: false, aviso: "", resultado: null,
       fotos: v ? v.fotos || [] : [], fotosOn: v ? v.fotosOn !== false : true, total: v ? v.total || 0 : 0, marco: v ? v.marco || 0 : 0 };
     if (!v) FOTOS.limpa();
-    else FOTOS.carrega().then(function () { S.fotos = S.fotos.filter(function (f) { return FOTOS.url("f:" + f.id); }); muda(); });
+    else FOTOS.carrega().then(function () { S.fotos = S.fotos.filter(function (f) { return FOTOS.url("f:" + f.id); });
+      FOTOS.chaves().forEach(function (k) { if (k.slice(0, 2) === "r:") rostos[k.slice(2)] = "salvo"; }); muda(); });
     $("inicio").hidden = true; $("palco").classList.remove("fora");
     if (!player) carregaYT();
     CG.identidade(v && v.eu).then(function (i) {
@@ -254,7 +255,7 @@
       case "foto": chegouFoto(m, pid, nome); break;
       case "tirafoto":
         if (S.fotos.some(function (f) { return f.id === m.item && (manda || f.pid === pid); })) tiraFoto(m.item); break;
-      case "tirarosto": FOTOS.apaga("r:" + pid); muda(); break;
+      case "tirarosto": FOTOS.apaga("r:" + pid); delete rostos[pid]; muda(); break;
       case "fotos": if (manda) { S.fotosOn = m.sim === true; if (!S.fotosOn && S.fase === "clipe") fechaClipe(); muda(); } break;
       case "pulaclipe": if (manda) { if (S.fase === "clipe") fechaClipe(); else if (S.fase === "fim") podio(); } break;
       case "fim": if (manda && S.fase !== "fim") encerra(); break;

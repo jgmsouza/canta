@@ -39,6 +39,7 @@
         return Promise.all((ks || []).map(function (k) { return loja("readonly", function (s) { return s.get(k); }).then(function (b) { if (b) urls[k] = URL.createObjectURL(b); }); }));
       });
     },
+    chaves: function () { return Object.keys(urls); },
     url: function (chave) { return urls[chave]; },
     /* Junta os pedaços de um aparelho. Resolve com o blob quando a foto está inteira e é mesmo uma imagem. */
     pedaco: function (pid, m) {

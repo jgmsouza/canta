@@ -244,7 +244,17 @@
     if (indo) minhasFotos[indo.id] = f.url;
   });
   $("bFotoNao").addEventListener("click", function () { foto = null; desenha(); });
-  $("bTiraTela").addEventListener("click", function () { if (E.naTela) manda("tirafoto", { item: E.naTela }); });
+  var apagando = {};
+  function apaga(id, botao) {
+    if (!visto) return aviso("Sem ligação com a TV. Espere um instante.");
+    manda("tirafoto", { item: id }); if (botao) { botao.textContent = "Apagando…"; botao.disabled = true; }
+    apagando[id] = setTimeout(function () { delete apagando[id]; $("listaFotos").removeAttribute("data-k"); aviso("A TV não confirmou. Tente de novo."); desenha(); }, 7000);
+  }
+  // Vale a foto que estava na tela quando o dedo encostou, mesmo que ela troque logo depois.
+  var alvoTela = null;
+  $("bTiraTela").addEventListener("pointerdown", function () { alvoTela = E.naTela; });
+  $("bTiraTela").addEventListener("click", function () { var id = alvoTela || E.naTela; alvoTela = null; if (id) apaga(id); });
+  $("bTiraSelfie").addEventListener("click", function () { manda("tirarosto"); var m = $("minhaBola"); m.textContent = ""; m.appendChild(CG.bola(nome, pid)); aviso("Selfie apagada da TV."); });
   $("bPulaFotos").addEventListener("click", function () { manda("pulaclipe"); });
   $("bVolta").addEventListener("click", function () { manda("volta"); });
   $("bFotosOn").addEventListener("click", function () { manda("fotos", { sim: !E.fotosOn }); });
@@ -261,12 +271,14 @@
     $("fotoConta").textContent = !E.fotosOn ? "As fotos estão desligadas nesta festa." : fs.length >= E.maxFotos ? "O mural está cheio. Apague uma foto para mandar outra." : minhas.length >= E.minhasMax ? "Você já mandou " + E.minhasMax + " fotos. Apague uma para mandar outra." :
       E.faltam === 1 ? "Falta 1 foto para o clipe da galera!" : "Faltam " + E.faltam + " fotos para o clipe da galera!";
     $("fotoEnvio").hidden = !E.fotosOn || cheio || !!foto || !!indo; $("fotoProva").hidden = !foto; $("bFotoOk").disabled = !!indo; $("bFotoOk").textContent = indo ? "Mandando…" : "Mandar para a TV";
-    l.textContent = "";
-    (chefe ? fs : minhas).slice().reverse().forEach(function (f) {
+    var refaz = mudou(l, [chefe, chefe ? fs : minhas, Object.keys(minhasFotos).length]); if (refaz) l.textContent = "";
+    if (refaz) (chefe ? fs : minhas).slice().reverse().forEach(function (f) {
       l.appendChild(el("li", {}, [minhasFotos[f.id] ? el("img", { "class": "mini", alt: "", src: minhasFotos[f.id] }) : CG.bola(f.nome, f.pid),
         el("span", {}, [el("strong", { texto: "Foto " + f.n }), el("small", { texto: f.pid === pid ? "Sua" : f.nome })]),
-        el("button", { type: "button", "class": "tira", "aria-label": "Apagar foto " + f.n, texto: "Apagar", clique: function () { manda("tirafoto", { item: f.id }); } })]));
+        el("button", { type: "button", "class": "tira", "aria-label": "Apagar foto " + f.n, texto: "Apagar", clique: function () { apaga(f.id, this); } })]));
     });
+    Object.keys(apagando).forEach(function (id) { if (!fs.some(function (f) { return f.id === id; })) { clearTimeout(apagando[id]); delete apagando[id]; aviso("Foto apagada!"); } });
+    $("bTiraSelfie").hidden = !(E.rostos && E.rostos[pid]);
     $("chefeFotos").hidden = !chefe;
     var t = fs.filter(function (f) { return f.id === E.naTela; })[0];
     $("naTela").hidden = !t; if (t) $("naTelaTxt").textContent = "Na TV agora: foto " + t.n + ", de " + t.nome;
@@ -275,6 +287,8 @@
   }
 
   /* ---- Tela ---- */
+  // Só refaz uma lista quando ela muda; refazer com o dedo na tela perderia o toque.
+  function mudou(alvo, dados) { var k = JSON.stringify(dados); if (alvo.getAttribute("data-k") === k) return false; alvo.setAttribute("data-k", k); return true; }
   function troca(a) {
     ["cantar", "fila", "fotos", "placar"].forEach(function (x) {
       $("p-" + x).hidden = x !== a; $("a-" + x).setAttribute("aria-current", x === a ? "page" : "false");
@@ -318,8 +332,8 @@
     if (!mic) $("minhaNota").textContent = "…";
     $("comandos").hidden = !(a && (minha || chefe) && E.fase !== "nota");
     $("bPausa").textContent = E.pausado ? "Tocar" : "Pausar"; $("bPausa").disabled = E.fase !== "tocando";
-    var f = $("lista"); f.textContent = "";
-    E.fila.forEach(function (x, k) {
+    var f = $("lista"), refaz = mudou(f, [E.fila, chefe]); if (refaz) f.textContent = "";
+    if (refaz) E.fila.forEach(function (x, k) {
       f.appendChild(el("li", { "class": x.pid === pid ? "meu" : null }, [el("b", { texto: String(k + 1) }), CG.bola(x.nome, x.pid),
         el("span", {}, [el("strong", { texto: x.titulo }), el("small", { texto: x.pid === pid ? "Você" : x.nome })]),
         (x.pid === pid || chefe) && el("button", { type: "button", "class": "tira", "aria-label": "Tirar " + x.titulo + " da fila", texto: "Tirar", clique: function () { manda("tira", { item: x.id }); } })]));

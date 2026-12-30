@@ -209,6 +209,8 @@
   });
 
   /* ---- Tela ---- */
+  // Só refaz uma lista quando ela muda; refazer com o dedo na tela perderia o toque.
+  function mudou(alvo, dados) { var k = JSON.stringify(dados); if (alvo.getAttribute("data-k") === k) return false; alvo.setAttribute("data-k", k); return true; }
   function troca(a) {
     ["cantar", "fila", "placar"].forEach(function (x) {
       $("p-" + x).hidden = x !== a; $("a-" + x).setAttribute("aria-current", x === a ? "page" : "false");
@@ -248,8 +250,8 @@
     if (!mic) $("minhaNota").textContent = "…";
     $("comandos").hidden = !(a && (minha || chefe) && E.fase !== "nota");
     $("bPausa").textContent = E.pausado ? "Tocar" : "Pausar"; $("bPausa").disabled = E.fase !== "tocando";
-    var f = $("lista"); f.textContent = "";
-    E.fila.forEach(function (x, k) {
+    var f = $("lista"), refaz = mudou(f, [E.fila, chefe]); if (refaz) f.textContent = "";
+    if (refaz) E.fila.forEach(function (x, k) {
       f.appendChild(el("li", { "class": x.pid === pid ? "meu" : null }, [el("b", { texto: String(k + 1) }), CG.bola(x.nome, x.pid),
         el("span", {}, [el("strong", { texto: x.titulo }), el("small", { texto: x.pid === pid ? "Você" : x.nome })]),
         (x.pid === pid || chefe) && el("button", { type: "button", "class": "tira", "aria-label": "Tirar " + x.titulo + " da fila", texto: "Tirar", clique: function () { manda("tira", { item: x.id }); } })]));
