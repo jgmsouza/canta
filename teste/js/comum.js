@@ -1,6 +1,8 @@
 /* Funções usadas pela TV e pelo celular. */
 (function () {
   "use strict";
+  // Teste: reserva novo, porque o HiveMQ ficou fora do ar em 30/12/2026.
+  if (/github\.io$/.test(location.hostname)) CONFIG.servidores = ["wss://broker.emqx.io:8084/mqtt", "wss://broker-cn.emqx.io:8084/mqtt", "wss://broker.hivemq.com:8884/mqtt"];
   var EMOJIS = ["👏", "🔥", "😂", "❤️", "🎉", "🙉"];
   var sub = window.crypto && crypto.subtle, enc = new TextEncoder(), dec = new TextDecoder();
   var ALG = { name: "ECDSA", namedCurve: "P-256" }, SIG = { name: "ECDSA", hash: "SHA-256" };
@@ -72,7 +74,7 @@
      todos: a TV fica nos dois servidores ao mesmo tempo; o celular usa um e troca se ele falhar.
      so: aceita apenas mensagens assinadas por este pid. */
   function canal(o) {
-    var chave = null, topico = "", clientes = [], vez = Math.floor(Math.random() * CONFIG.servidores.length), fila = Promise.resolve(), espera = 0;
+    var chave = null, topico = "", clientes = [], vez = 0, fila = Promise.resolve(), espera = 0;
     var chaves = {}, qtdChaves = 0, ultimo = 0, vistos = o.vistos || {}, ouviu = 0, fechado = false, estava = null;
 
     function ligado() { return clientes.some(function (c) { return c.connected; }); }
