@@ -62,6 +62,30 @@
         img.src = u;
       });
     },
+    blob: function (chave) { return urls[chave] ? fetch(urls[chave]).then(function (r) { return r.blob(); }) : Promise.resolve(null); },
+    nome: function (f) { return "foto-" + ("0" + f.n).slice(-2) + "-" + (String(f.nome || "").normalize("NFD").replace(/[^\w -]/g, "").trim() || "convidado") + ".jpg"; },
+    /* Junta tudo em um .zip, sem comprimir (foto já é comprimida). */
+    zip: function (arquivos) {
+      var T = [], n, k, c, enc = new TextEncoder();
+      for (n = 0; n < 256; n++) { c = n; for (k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; T[n] = c >>> 0; }
+      function crc(u) { var r = -1; for (var i = 0; i < u.length; i++) r = T[(r ^ u[i]) & 255] ^ (r >>> 8); return (r ^ -1) >>> 0; }
+      return Promise.all(arquivos.map(function (a) { return new Response(a.blob).arrayBuffer().then(function (b) { return { nome: enc.encode(a.nome), u: new Uint8Array(b) }; }); })).then(function (as) {
+        var h = new Date(), dia = ((h.getFullYear() - 1980) << 9) | ((h.getMonth() + 1) << 5) | h.getDate(), corpo = [], indice = [], pos = 0, tam = 0;
+        as.forEach(function (a) {
+          var l = new DataView(new ArrayBuffer(30)), d = new DataView(new ArrayBuffer(46)), r = crc(a.u), t = a.u.length;
+          l.setUint32(0, 0x04034b50, true); l.setUint16(4, 20, true); l.setUint16(6, 0x800, true); l.setUint16(12, dia, true); l.setUint32(14, r, true); l.setUint32(18, t, true); l.setUint32(22, t, true); l.setUint16(26, a.nome.length, true);
+          d.setUint32(0, 0x02014b50, true); d.setUint16(4, 20, true); d.setUint16(6, 20, true); d.setUint16(8, 0x800, true); d.setUint16(14, dia, true); d.setUint32(16, r, true); d.setUint32(20, t, true); d.setUint32(24, t, true); d.setUint16(28, a.nome.length, true); d.setUint32(42, pos, true);
+          corpo.push(l.buffer, a.nome, a.u); indice.push(d.buffer, a.nome); pos += 30 + a.nome.length + t; tam += 46 + a.nome.length;
+        });
+        var f = new DataView(new ArrayBuffer(22));
+        f.setUint32(0, 0x06054b50, true); f.setUint16(8, as.length, true); f.setUint16(10, as.length, true); f.setUint32(12, tam, true); f.setUint32(16, pos, true);
+        return new Blob(corpo.concat(indice, [f.buffer]), { type: "application/zip" });
+      });
+    },
+    baixa: function (blob, nome) {
+      var a = document.createElement("a"), u = URL.createObjectURL(blob);
+      a.href = u; a.download = nome; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 60000);
+    },
     /* ---- Celular ----
        Reduz e redesenha a foto. Redesenhar também tira a localização gravada no arquivo. */
     prepara: function (arquivo, lado, quadrada, limite) {

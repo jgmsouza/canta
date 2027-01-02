@@ -13,7 +13,7 @@
     var fila = S.fila.slice();
     // Música interrompida por queda ou recarga volta para o começo da fila.
     if (S.atual && (S.fase === "chamada" || S.fase === "tocando")) fila.unshift(S.atual);
-    CG.guarda("festa2", { segredo: S.segredo, eu: eu && eu.salvar, festa: S.festa, fila: fila, placar: S.placar, dono: S.dono, fotos: S.fotos, fotosOn: S.fotosOn, total: S.total, marco: S.marco, vistos: rede ? rede.vistos : S.vistos, quando: Date.now() });
+    CG.guarda("festa2", { segredo: S.segredo, eu: eu && eu.salvar, festa: S.festa, fila: fila, placar: S.placar, dono: S.dono, fotos: S.fotos, fotosOn: S.fotosOn, baixar: S.baixar, total: S.total, marco: S.marco, vistos: rede ? rede.vistos : S.vistos, quando: Date.now() });
   }
   function festaSalva() {
     var v = CG.pega("festa2");
@@ -25,7 +25,7 @@
     if (!CG.seguro) { $("soSite").hidden = false; return; }
     S = { segredo: v ? v.segredo : CG.sorteia(20), festa: v ? v.festa || "" : "", fila: v ? v.fila || [] : [], placar: v ? v.placar || [] : [], dono: v ? v.dono || null : null,
       vistos: v ? v.vistos || {} : {}, fase: "espera", atual: null, pausado: false, aviso: "", resultado: null,
-      fotos: v ? v.fotos || [] : [], fotosOn: v ? v.fotosOn !== false : true, total: v ? v.total || 0 : 0, marco: v ? v.marco || 0 : 0 };
+      fotos: v ? v.fotos || [] : [], fotosOn: v ? v.fotosOn !== false : true, baixar: v ? v.baixar !== false : true, total: v ? v.total || 0 : 0, marco: v ? v.marco || 0 : 0 };
     if (!v) FOTOS.limpa();
     else FOTOS.carrega().then(function () { S.fotos = S.fotos.filter(function (f) { return FOTOS.url("f:" + f.id); });
       FOTOS.chaves().forEach(function (k) { if (k.slice(0, 2) === "r:") rostos[k.slice(2)] = "salvo"; }); muda(); });
@@ -213,8 +213,33 @@
     tres.forEach(function (x, i) { l.appendChild(el("li", { "class": "p" + (i + 1) }, [bola(x.nome, x.pid), el("strong", { texto: x.nome }), el("b", { texto: x.nota }), el("span", { texto: (i + 1) + "º" })])); });
     $("clipeNome").textContent = ""; $("podioNome").textContent = tres.length ? "Os melhores da noite" : "Valeu, galera!";
     $("podioConta").textContent = [S.placar.length && S.placar.length + (S.placar.length > 1 ? " músicas cantadas" : " música cantada"), S.fotos.length && S.fotos.length + (S.fotos.length > 1 ? " fotos" : " foto")].filter(Boolean).join(" e ");
-    $("podio").hidden = false; $("bDeNovo").hidden = !S.fotos.length;
+    $("podio").hidden = false; $("bDeNovo").hidden = $("bBaixaTV").hidden = !S.fotos.length; $("podioBaixa").hidden = !S.baixar || !S.fotos.length;
     masc.estado("trofeu"); FESTA.musica(false); FESTA.som.vitoria(); FESTA.confete(9000); publica(); $("bVolta").focus();
+  }
+  /* Fotos para os celulares no fim da festa: uma fila só, servida a todos ao mesmo tempo. */
+  var saindo = [], ocupado = false;
+  function pediram(ids) {
+    if (S.fase !== "fim" || !S.baixar || !Array.isArray(ids)) return;
+    ids.slice(0, MAX_FOTOS).forEach(function (id) { if (saindo.indexOf(id) < 0 && S.fotos.some(function (f) { return f.id === id; })) saindo.push(id); });
+    if (!ocupado) entrega();
+  }
+  function entrega() {
+    var id = saindo[0], f = S.fotos.filter(function (x) { return x.id === id; })[0];
+    if (!id || S.fase !== "fim" || !S.baixar) { saindo = []; ocupado = false; return; }
+    ocupado = true;
+    FOTOS.blob("f:" + id).then(function (b) { return b && f ? FOTOS.parte(b) : []; }).catch(function () { return []; }).then(function (ps) {
+      var i = 0;
+      (function passo() {
+        if (i >= ps.length) { saindo.shift(); return setTimeout(entrega, 120); }
+        rede.enviar({ t: "ft", id: id, i: i, q: ps.length, d: ps[i++] }); setTimeout(passo, 220);
+      })();
+    });
+  }
+  function baixaZip(fotos, festa) {
+    return Promise.all(fotos.map(function (f) { return FOTOS.blob("f:" + f.id).then(function (b) { return b && { nome: FOTOS.nome(f), blob: b }; }); })).then(function (as) {
+      as = as.filter(Boolean); if (!as.length) return 0;
+      return FOTOS.zip(as).then(function (z) { FOTOS.baixa(z, "fotos-" + (limpa(festa, 32).normalize("NFD").replace(/[^\w ]/g, "").trim().replace(/ +/g, "-").toLowerCase() || "da-festa") + ".zip"); return as.length; });
+    });
   }
   function volta() { if (S.fase !== "fim") return; pClipe.para(); FESTA.musica(false); naTela = null; S.fase = "espera"; muda(); proxima(); }
 
@@ -258,6 +283,8 @@
       case "tirarosto": FOTOS.apaga("r:" + pid); delete rostos[pid]; muda(); break;
       case "fotos": if (manda) { S.fotosOn = m.sim === true; if (!S.fotosOn && S.fase === "clipe") fechaClipe(); muda(); } break;
       case "pulaclipe": if (manda) { if (S.fase === "clipe") fechaClipe(); else if (S.fase === "fim") podio(); } break;
+      case "querofotos": pediram(m.ids); break;
+      case "baixar": if (manda) { S.baixar = m.sim === true; $("podioBaixa").hidden = !S.baixar || !S.fotos.length; muda(); } break;
       case "fim": if (manda && S.fase !== "fim") encerra(); break;
       case "volta": if (manda) volta(); break;
       case "emoji":
@@ -275,7 +302,7 @@
   function publicaJa() {
     if (!rede || !ligado) return;
     rede.enviar({ festa: S.festa, fila: S.fila, atual: S.atual, fase: S.fase, pausado: S.pausado, placar: S.placar.slice(0, 20), resultado: S.resultado, dono: S.dono, max: CONFIG.maxPorPessoa,
-      fotos: S.fotos, fotosOn: S.fotosOn, naTela: naTela, rostos: rostos, faltam: Math.max(1, CLIPE - (S.total - S.marco)), maxFotos: MAX_FOTOS, minhasMax: FOTOS_PESSOA });
+      fotos: S.fotos, fotosOn: S.fotosOn, baixar: S.baixar, naTela: naTela, rostos: rostos, faltam: Math.max(1, CLIPE - (S.total - S.marco)), maxFotos: MAX_FOTOS, minhasMax: FOTOS_PESSOA });
   }
 
   /* ---- Tela ---- */
@@ -387,7 +414,22 @@
   ["fullscreenchange", "webkitfullscreenchange"].forEach(function (e) { document.addEventListener(e, botoesCheia); });
   [].forEach.call(document.querySelectorAll(".cheia"), function (b) { b.addEventListener("click", telaCheia); });
   botoesCheia();
-  $("bNova").addEventListener("click", function () { telaCheia(); comeca(false); });
+  // Fotos da última festa continuam aqui até serem apagadas: dá para baixar, e começar outra festa pede confirmação.
+  var velha = CG.pega("festa2"), sobrou = 0;
+  if (velha && (velha.fotos || []).length) FOTOS.carrega().then(function () {
+    var fs = velha.fotos.filter(function (f) { return FOTOS.url("f:" + f.id); });
+    sobrou = fs.length; if (!sobrou) return;
+    $("guardadasTxt").textContent = (sobrou > 1 ? sobrou + " fotos guardadas" : "1 foto guardada") + " da festa" + (velha.festa ? " “" + velha.festa + "”" : " anterior");
+    $("guardadas").hidden = false;
+    $("bGuardadas").addEventListener("click", function () { baixaZip(fs, velha.festa || "").then(function () { $("bGuardadas").textContent = "Baixadas! Baixar de novo"; }); });
+  });
+  $("bNova").addEventListener("click", function () {
+    if (sobrou && !this.getAttribute("data-certeza")) {
+      this.setAttribute("data-certeza", "1"); this.textContent = "Apagar as " + sobrou + " fotos e começar"; return;
+    }
+    telaCheia(); comeca(false);
+  });
+  $("bBaixaTV").addEventListener("click", function () { baixaZip(S.fotos, S.festa).then(function (n) { if (n) aviso("Fotos salvas nos downloads deste aparelho."); }); });
   $("bContinua").addEventListener("click", function () { telaCheia(); comeca(true); });
   $("bPausa").addEventListener("click", pausa);
   $("bPula").addEventListener("click", pula);

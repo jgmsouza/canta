@@ -28,6 +28,7 @@
     desenha();
   }
   function recebe(m) {
+    if (m.t === "ft") return veioFoto(m);
     if (!Array.isArray(m.fila) || !Array.isArray(m.placar)) return;
     E = m; visto = Date.now();
     if (pedido) { // só confirma quando a música aparece mesmo na fila da TV
@@ -264,7 +265,49 @@
     b.setAttribute("data-txt", b.textContent); b.setAttribute("data-certeza", "1"); b.textContent = "Encerrar mesmo? Toque de novo";
     setTimeout(function () { if (b.getAttribute("data-certeza")) { b.removeAttribute("data-certeza"); b.textContent = b.getAttribute("data-txt"); } }, 5000);
   });
+  /* Baixar as fotos no fim da festa. Elas chegam da TV e ficam só nesta página até a pessoa salvar. */
+  var levo = {}, lista = [], pedindo = false, ultimaVinda = 0, tentativas = 0;
+  function faltando() { return lista.filter(function (f) { return !levo[f.id]; }); }
+  function pedeFotos() { ultimaVinda = Date.now(); manda("querofotos", { ids: faltando().map(function (f) { return f.id; }) }); }
+  function veioFoto(m) {
+    visto = Date.now(); if (pedindo) ultimaVinda = visto;
+    if (!pedindo || levo[m.id] || !lista.some(function (f) { return f.id === m.id; })) return;
+    FOTOS.pedaco("tv", m).then(function (b) {
+      if (!b) return;
+      levo[m.id] = { blob: b, url: URL.createObjectURL(b) }; tentativas = 0;
+      if (!faltando().length) { pedindo = false; aviso("As fotos chegaram! Agora salve."); }
+      desenhaBaixar();
+    });
+  }
+  setInterval(function () { // pedaço perdido no caminho: pede de novo o que falta
+    if (!pedindo || Date.now() - ultimaVinda < 6000) return;
+    if (++tentativas > 6) { pedindo = false; aviso("Não consegui baixar todas. Confira se a TV continua ligada."); return desenhaBaixar(); }
+    pedeFotos();
+  }, 1500);
+  function arquivos() { return lista.filter(function (f) { return levo[f.id]; }).map(function (f) { return new File([levo[f.id].blob], FOTOS.nome(f), { type: "image/jpeg" }); }); }
+  function desenhaBaixar() {
+    var tenho = Object.keys(levo).length, fim = E && E.fase === "fim" && E.baixar && (E.fotos || []).length > 0;
+    if (fim && !pedindo) lista = E.fotos.slice();
+    $("baixar").hidden = !fim && !tenho && !pedindo;
+    var falta = faltando().length, pronto = tenho > 0 && !pedindo;
+    $("baixarTxt").textContent = pedindo ? "Baixando " + tenho + " de " + lista.length + "… Deixe esta tela aberta." : pronto ? (falta ? tenho + " de " + lista.length + " fotos chegaram." : "As " + tenho + " fotos estão aqui. Salve antes de fechar esta página.") : "São " + lista.length + (lista.length > 1 ? " fotos" : " foto") + ". Baixe enquanto a TV está ligada.";
+    $("baixarBarra").hidden = !pedindo; $("baixarNivel").style.transform = "scaleX(" + (lista.length ? tenho / lista.length : 0) + ")";
+    $("bBaixar").hidden = pedindo || !falta || !fim; $("bBaixar").textContent = tenho ? "Baixar as que faltam" : "Baixar as fotos da festa";
+    var fs = pronto ? arquivos() : [], da = false;
+    try { da = !!(fs.length && navigator.canShare && /Android|iPhone|iPad|Macintosh.*Mobile/i.test(navigator.userAgent) && navigator.canShare({ files: fs })); } catch (e) {}
+    $("bSalvar").hidden = !da; $("bZip").hidden = !pronto;
+    var g = $("grade");
+    if (mudou(g, Object.keys(levo))) { g.textContent = ""; lista.forEach(function (f) { if (levo[f.id]) g.appendChild(el("a", { href: levo[f.id].url, download: FOTOS.nome(f), "aria-label": "Salvar foto " + f.n }, [el("img", { alt: "Foto " + f.n + ", de " + f.nome, src: levo[f.id].url })])); }); }
+  }
+  $("bBaixar").addEventListener("click", function () { if (!visto) return aviso("Sem ligação com a TV. Espere um instante."); pedindo = true; tentativas = 0; pedeFotos(); desenhaBaixar(); });
+  $("bSalvar").addEventListener("click", function () {
+    navigator.share({ files: arquivos() }).catch(function (e) { if (e && e.name !== "AbortError") aviso("Não deu por aqui. Use o arquivo .zip ou toque em cada foto."); });
+  });
+  $("bZip").addEventListener("click", function () { FOTOS.zip(arquivos().map(function (a) { return { nome: a.name, blob: a }; })).then(function (z) { FOTOS.baixa(z, "fotos-da-festa.zip"); }); });
+  $("bBaixarOn").addEventListener("click", function () { manda("baixar", { sim: !E.baixar }); });
+
   function desenhaFotos(chefe) {
+    desenhaBaixar(); $("bBaixarOn").textContent = E.baixar ? "Não deixar os convidados baixarem" : "Deixar os convidados baixarem";
     var fs = Array.isArray(E.fotos) ? E.fotos : [], minhas = fs.filter(function (f) { return f.pid === pid; }), l = $("listaFotos"), cheio = fs.length >= E.maxFotos || minhas.length >= E.minhasMax;
     if (indo && indo.tipo === "rosto" && E.rostos && E.rostos[pid] === indo.id) return chegou();
     if (indo && indo.tipo === "mural" && fs.some(function (f) { return f.id === indo.id; })) return chegou();
