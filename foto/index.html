@@ -16,9 +16,9 @@
 <meta name="robots" content="noindex">
 <title>Canta Galera</title>
 <link rel="icon" href="../icone.svg">
-<link rel="stylesheet" href="base.css?v=f7">
-<link rel="stylesheet" href="mascote.css?v=f7">
-<link rel="stylesheet" href="tv.css?v=f7">
+<link rel="stylesheet" href="base.css?v=f8">
+<link rel="stylesheet" href="mascote.css?v=f8">
+<link rel="stylesheet" href="tv.css?v=f8">
 </head>
 <body data-fase="espera">
 <main id="inicio">
@@ -29,7 +29,7 @@
     <p>Karaokê em casa: a música toca aqui e a turma escolhe pelo celular.</p>
     <button id="bContinua" class="botao" type="button" hidden>Continuar a festa</button>
     <button id="bNova" class="botao" type="button">Começar uma festa</button>
-    <div id="guardadas" hidden><p id="guardadasTxt"></p><button id="bGuardadas" type="button">Baixar as fotos</button></div>
+    <div id="guardadas" hidden><p id="guardadasTxt"></p><button id="bGuardadas" type="button">Baixar as fotos</button> <button id="bVideoVelha" type="button">Fazer o vídeo da festa</button></div>
     <p id="soSite" hidden>Aberto direto do arquivo, o YouTube e o QR code não funcionam. Publique no GitHub Pages.</p>
     <button id="bLeve" type="button" aria-pressed="false">Modo leve: desligado</button>
     <p class="nota-rodape">Abra esta página na TV ou no notebook ligado nela.</p>
@@ -101,20 +101,21 @@
       <ol id="podioLista"></ol>
       <p id="podioConta"></p>
       <p id="podioBaixa" hidden>Quer as fotos? No celular, toque em Baixar as fotos da festa. Deixe esta tela aberta.</p>
-      <div class="acoes"><button id="bBaixaTV" type="button">Baixar as fotos aqui</button><button id="bDeNovo" type="button">Ver as fotos de novo</button><button id="bVolta" type="button">Voltar para a festa</button><button id="bApaga" type="button">Acabar e apagar as fotos</button></div>
+      <div class="acoes"><button id="bVideo" type="button">Fazer o vídeo da festa</button><button id="bBaixaTV" type="button">Baixar as fotos aqui</button><button id="bDeNovo" type="button">Ver as fotos de novo</button><button id="bVolta" type="button">Voltar para a festa</button><button id="bApaga" type="button">Acabar e apagar as fotos</button></div>
     </div>
     <button id="bPulaClipe" type="button">Pular fotos</button>
   </section>
   <p id="aviso" role="status" hidden></p>
   <p id="semRede">Sem ligação com os celulares. Tentando de novo…</p>
 </div>
-<script src="../config.js?v=f7"></script>
-<script src="../lib/mqtt.js?v=f7"></script>
-<script src="../lib/qrcode.js?v=f7"></script>
-<script src="js/comum.js?v=f7"></script>
-<script src="js/mascote.js?v=f7"></script>
-<script src="js/festa.js?v=f7"></script>
-<script src="js/fotos.js?v=f7"></script>
-<script src="js/tv.js?v=f7"></script>
+<script src="../config.js?v=f8"></script>
+<script src="../lib/mqtt.js?v=f8"></script>
+<script src="../lib/qrcode.js?v=f8"></script>
+<script src="js/comum.js?v=f8"></script>
+<script src="js/mascote.js?v=f8"></script>
+<script src="js/festa.js?v=f8"></script>
+<script src="js/fotos.js?v=f8"></script>
+<script src="js/video.js?v=f8"></script>
+<script src="js/tv.js?v=f8"></script>
 </body>
 </html>

@@ -188,3 +188,11 @@ img.bola{object-fit:cover}
 #podioBaixa{margin-top:1.2vw;background:var(--gema);color:var(--noite);font-weight:700;padding:.6vw 1.2vw;border-radius:5px}
 #podio .acoes{flex-wrap:wrap;justify-content:center}#podio .acoes button{margin:.35vw .5vw}
 @media (max-width:700px) and (orientation:portrait){#guardadas{font-size:16px;padding:12px;margin-bottom:16px}}
+
+/* ---- Vídeo da festa ---- */
+#guardadas button{margin-right:1vw}
+#filme{position:fixed;left:0;top:0;width:100%;height:100%;z-index:20;background:var(--noite);display:flex;flex-direction:column;align-items:center;justify-content:center}
+#filme canvas,#filme video{width:min(76vw,calc((100vh - 15vw)*1.7778));height:auto;background:#000}
+#filme .barra{width:min(76vw,calc((100vh - 15vw)*1.7778));background:var(--azul)}#filme p{margin-top:1.2vw}
+#filme .acoes{margin-top:1vw}#filme .acoes button{background:var(--azul)}#filme .acoes button:first-child{background:var(--gema);color:var(--noite)}
+@media (max-width:700px) and (orientation:portrait){#filme canvas,#filme video,#filme .barra{width:100vw}#filme p{margin:16px}#filme .acoes button{font-size:16px;padding:12px 16px}}

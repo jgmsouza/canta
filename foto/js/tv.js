@@ -423,6 +423,8 @@
     $("guardadas").hidden = false;
     $("bGuardadas").addEventListener("click", function () { baixaZip(fs, velha.festa || "").then(function () { $("bGuardadas").textContent = "Baixadas! Baixar de novo"; }); });
   });
+  $("bVideoVelha").addEventListener("click", function () { VIDEO.abre({ festa: velha.festa, quando: velha.quando, placar: velha.placar, fotos: velha.fotos }); });
+  $("bVideo").addEventListener("click", function () { VIDEO.abre({ festa: S.festa, quando: Date.now(), placar: S.placar, fotos: S.fotos }); });
   $("bNova").addEventListener("click", function () {
     if (sobrou && !this.getAttribute("data-certeza")) {
       this.setAttribute("data-certeza", "1"); this.textContent = "Apagar as " + sobrou + " fotos e começar"; return;
