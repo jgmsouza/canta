@@ -133,21 +133,26 @@
   }
 
   /* ---- Trilha: composta aqui, acompanha as cenas. Livre de direitos de terceiros. ---- */
-  function trilha(v) {
-    var S = 44100, o = new OfflineAudioContext(2, Math.ceil((v.dura + 0.4) * S), S), mix = o.createDynamicsCompressor(), b = 60 / BPM, hz = function (m) { return 440 * Math.pow(2, (m - 69) / 12); };
-    mix.threshold.value = -14; mix.ratio.value = 5; var sai = o.createGain(); sai.gain.value = 0.9; mix.connect(sai); sai.connect(o.destination);
-    var ru = o.createBuffer(1, S, S), rd = ru.getChannelData(0); for (var i = 0; i < S; i++) rd[i] = Math.random() * 2 - 1;
-    function nota(m, t, du, vol, tipo, corte) { var q = o.createOscillator(), g = o.createGain(), f = o.createBiquadFilter(); q.type = tipo; q.frequency.value = hz(m); f.type = "lowpass"; f.frequency.value = corte || 6000; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + 0.008); g.gain.exponentialRampToValueAtTime(0.0008, t + du); q.connect(f); f.connect(g); g.connect(mix); q.start(t); q.stop(t + du + 0.02); }
-    function bumbo(t) { var q = o.createOscillator(), g = o.createGain(); q.frequency.setValueAtTime(140, t); q.frequency.exponentialRampToValueAtTime(44, t + 0.12); g.gain.setValueAtTime(0.75, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.28); q.connect(g); g.connect(mix); q.start(t); q.stop(t + 0.3); }
-    function chiado(t, du, f0, vol, q0) { var q = o.createBufferSource(), f = o.createBiquadFilter(), g = o.createGain(); q.buffer = ru; f.type = "bandpass"; f.frequency.value = f0; f.Q.value = q0 || 0.8; g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.001, t + du); q.connect(f); f.connect(g); g.connect(mix); q.start(t, Math.random() * 0.5); q.stop(t + du); }
+  // As notas são calculadas direto nas amostras: bem mais leve que montar milhares de osciladores.
+  function trilha(v, ctx) {
+    var S = 32000, N = Math.ceil((v.dura + 0.3) * S), y = new Float32Array(N), b = 60 / BPM, PI2 = Math.PI * 2;
+    function nota(m, t, du, vol, tipo, corte) {
+      var f = 440 * Math.pow(2, (m - 69) / 12) / S, i0 = Math.floor(t * S), n = Math.min(N - i0, Math.floor(du * S)), fa = 0, lp = 0, k = 1 - Math.exp(-PI2 * (corte || 6000) / S), e = vol, q = Math.pow(0.008, 1 / (du * S)), at = 0.008 * S, o;
+      for (var i = 0; i < n; i++) { fa += f; if (fa >= 1) fa -= 1; o = tipo === "square" ? (fa < 0.5 ? 1 : -1) : tipo === "triangle" ? 4 * Math.abs(fa - 0.5) - 1 : 2 * fa - 1; lp += k * (o - lp); y[i0 + i] += lp * e * (i < at ? i / at : 1); e *= q; }
+    }
+    function bumbo(t) { var i0 = Math.floor(t * S), n = Math.min(N - i0, 0.28 * S | 0), fa = 0; for (var i = 0; i < n; i++) { var u = i / S; fa += (44 + 96 * Math.exp(-u * 26)) / S; y[i0 + i] += Math.sin(PI2 * fa) * 0.75 * Math.exp(-u * 15); } }
+    function chiado(t, du, f0, vol, q0) {
+      var i0 = Math.max(0, Math.floor(t * S)), n = Math.min(N - i0, Math.floor(du * S)), w = PI2 * Math.min(f0, S * 0.42) / S, al = Math.sin(w) / (2 * (q0 || 0.8)), a0 = 1 + al, b0 = al / a0, a1 = -2 * Math.cos(w) / a0, a2 = (1 - al) / a0, x1 = 0, x2 = 0, y1 = 0, y2 = 0, e = vol, q = Math.pow(0.005, 1 / (du * S));
+      for (var i = 0; i < n; i++) { var r = Math.random() * 2 - 1, z = b0 * (r - x2) - a1 * y1 - a2 * y2; x2 = x1; x1 = r; y2 = y1; y1 = z; y[i0 + i] += z * e; e *= q; }
+    }
     var AC = [[36, 60, 64, 67], [33, 57, 60, 64], [41, 60, 65, 69], [43, 59, 62, 67]], MEL = [[76, 0, 79, 76, 0, 74, 72, 0], [72, 0, 76, 72, 0, 69, 72, 0], [77, 0, 81, 77, 0, 76, 74, 0], [74, 0, 79, 83, 0, 79, 74, 0]];
     function banda(t, k, forca) {
       var a = AC[k % 4], j;
       for (j = 0; j < 4; j++) if (forca > 1 || j % 2 === 0) bumbo(t + j * b);
-      for (j = 0; j < 8; j++) { chiado(t + j * b / 2, 0.05, 9000, j % 2 ? 0.16 : 0.07); nota(a[0] + (j % 4 === 3 ? 12 : 0), t + j * b / 2, 0.2, 0.26, "triangle", 900); }
+      for (j = 0; j < 8; j++) { chiado(t + j * b / 2, 0.05, 9000, j % 2 ? 0.16 : 0.07); nota(a[0] + (j % 4 === 3 ? 12 : 0), t + j * b / 2, 0.2, 0.17, "triangle", 900); }
       [1, 3].forEach(function (q) { chiado(t + q * b, 0.16, 1700, 0.42, 0.6); });
-      [0.5, 1.5, 2.5, 3.5].forEach(function (q) { a.slice(1).forEach(function (m) { nota(m, t + q * b, 0.19, 0.05, "sawtooth", 2600); }); });
-      if (forca > 1) for (j = 0; j < 8; j++) if (MEL[k % 4][j]) nota(MEL[k % 4][j], t + j * b / 2, 0.24, 0.075, "square", 3600);
+      [0.5, 1.5, 2.5, 3.5].forEach(function (q) { a.slice(1).forEach(function (m) { nota(m, t + q * b, 0.19, 0.085, "sawtooth", 2800); }); });
+      if (forca > 1) for (j = 0; j < 8; j++) if (MEL[k % 4][j]) nota(MEL[k % 4][j], t + j * b / 2, 0.26, 0.12, "square", 3600);
     }
     var k = 0;
     v.cenas.forEach(function (c) {
@@ -158,7 +163,8 @@
       if (c.nome === "p1") for (t = c.de; t < c.de + 3.4; t += 0.028) chiado(t, 0.05, 900 + Math.random() * 1600, 0.16 * (1 - (t - c.de) / 3.6), 1);
       if (c.nome !== "abertura") chiado(c.de, 1.1, 5200, 0.28, 0.3);
     });
-    return o.startRendering();
+    for (var i = 0; i < N; i++) y[i] = Math.tanh(y[i] * 1.25) * 0.85; // segura os picos
+    var buf = ctx.createBuffer(1, N, S); buf.copyToChannel(y, 0); return buf;
   }
 
   /* ---- Gravação ---- */
@@ -168,8 +174,9 @@
     var x = tela.getContext("2d"), ctx = new (window.AudioContext || window.webkitAudioContext)(), parado = false, rec, ok, erro;
     tela.width = L; tela.height = A; ctx.resume(); quadro(x, v, 0);
     var pronto = new Promise(function (a, b) { ok = a; erro = b; });
-    trilha(v).then(function (buf) {
+    new Promise(function (a) { setTimeout(a, 60); }).then(function () {
       if (parado) return;
+      var buf = trilha(v, ctx);
       var saida = ctx.createMediaStreamDestination(), fonte = ctx.createBufferSource(), fl = tela.captureStream(30), pedacos = [], tipo = formato();
       fonte.buffer = buf; fonte.connect(saida); fonte.connect(ctx.destination);
       rec = new MediaRecorder(new MediaStream(fl.getVideoTracks().concat(saida.stream.getAudioTracks())), { mimeType: tipo, videoBitsPerSecond: 3000000, audioBitsPerSecond: 128000 });
@@ -211,5 +218,5 @@
       });
     }).catch(function (e) { if (e && e.message === "cancelado") return; filme = null; msg.textContent = "Não consegui gravar o vídeo. Feche e tente de novo."; });
   }
-  window.VIDEO = { abre: abre, prepara: prepara, quadro: quadro, ultimo: null };
+  window.VIDEO = { trilha: trilha, abre: abre, prepara: prepara, quadro: quadro, ultimo: null };
 })();
